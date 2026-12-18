@@ -7,7 +7,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = ROOT / "data" / "raw" / "cfpb" / "cfpb_guidance.csv"
+CSV_PATHS = [ROOT / "data" / "raw" / "cfpb" / "cfpb_guidance.csv",
+             ROOT / "data" / "raw" / "cfpb" / "cfpb_current.csv"]
 OUT_DIR = ROOT / "data" / "raw" / "cfpb" / "docs"
 API = "https://www.federalregister.gov/api/v1/documents.json"
 FIELDS = ["document_number", "citation", "title", "type",
@@ -47,8 +48,11 @@ def download_text(doc, doc_id):
 
 if __name__ == "__main__":
     OUT_DIR.mkdir(exist_ok=True)
-    with open(CSV_PATH, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["fr_citation"]]
+    rows = []
+    for path in CSV_PATHS:
+        with open(path, encoding="utf-8") as f:
+            rows += [r for r in csv.DictReader(f) if r["fr_citation"]]
+
     for row in rows[:LIMIT]:
         if (OUT_DIR / f"{row['doc_id']}.htm").exists():
             print(f"SKIP  {row['doc_id']}  already downloaded")

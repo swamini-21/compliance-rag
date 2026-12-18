@@ -7,7 +7,8 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = ROOT / "data" / "raw" / "cfpb" / "cfpb_guidance.csv"
+CSV_PATHS = [ROOT / "data" / "raw" / "cfpb" / "cfpb_guidance.csv",
+             ROOT / "data" / "raw" / "cfpb" / "cfpb_current.csv"]
 OUT_DIR = ROOT / "data" / "raw" / "cfpb" / "docs"
 
 
@@ -50,8 +51,10 @@ def download_url(row):
 
 
 if __name__ == "__main__":
-    with open(CSV_PATH, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["source_url"] and not r["fr_citation"]]
+    rows = []
+    for path in CSV_PATHS:
+        with open(path, encoding="utf-8") as f:
+            rows += [r for r in csv.DictReader(f) if r["source_url"] and not r["fr_citation"]]
     print(f"{len(rows)} link-only documents")
     for row in rows:
         if already_downloaded(row["doc_id"]):
