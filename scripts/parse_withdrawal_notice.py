@@ -33,6 +33,11 @@ OVERRIDES = {
         "notes": "Oct 2025 interpretive rule confirms the withdrawal and replaces "
                  "this rule with a broader reading of FCRA preemption.",
     },
+    "OG-02": {
+        "fr_citation": "89 FR 80075",
+        "notes": "Notice prints '89 FR 8007', which looks like a typo. Corrected to "
+                 "89 FR 80075 (FR Doc. 2024-22551), matched by title and date.",
+    },
 }
 
 
