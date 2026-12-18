@@ -26,7 +26,13 @@ def split_text(text, max_chars=MAX_CHARS):
         if len(paragraph) <= max_chars:
             pieces.append(paragraph)
         else:                                      # one paragraph too long: split by sentence
-            pieces.extend(pack(SENTENCE_END.split(paragraph), max_chars, " "))
+            sentences = []
+            for sentence in SENTENCE_END.split(paragraph):
+                if len(sentence) <= max_chars:
+                    sentences.append(sentence)
+                else:                              # no punctuation at all: split on spaces
+                    sentences.extend(pack(sentence.split(" "), max_chars, " "))
+            pieces.extend(pack(sentences, max_chars, " "))
     return pack(pieces, max_chars, "\n")
 
 
