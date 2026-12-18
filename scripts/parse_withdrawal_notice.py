@@ -38,6 +38,12 @@ OVERRIDES = {
         "notes": "Notice prints '89 FR 8007', which looks like a typo. Corrected to "
                  "89 FR 80075 (FR Doc. 2024-22551), matched by title and date.",
     },
+        "OG-39": {
+        "source_url": "https://consumerfinance.gov/compliance/supervisory-guidance/bulletin-interstate-land-sales-full-disclosure-act",
+        "issued_date": "2011-07-21",
+        "notes": "Notice link 404 and not archived. Alternate CFPB URL found manually. "
+                 "Date from NCLC listing.",
+    },
 }
 
 
