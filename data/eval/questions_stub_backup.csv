@@ -1,0 +1,2 @@
+﻿qid,category,question,expected_answer,expected_chunk_ids, expected_citation,expected_warning,notes
+Q001,lookup,A consumer reports an unauthorized debit card transaction. How long does the bank have to investigate?,,,,,
