@@ -1,4 +1,6 @@
 import json
+import re
+from rank_bm25 import BM25Okapi
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
@@ -16,3 +18,37 @@ class DenseRetriever:
         scores = self.vectors @ q              # cosine similarity with every chunk
         top = np.argsort(-scores)[:k]
         return [(self.ids[i], float(scores[i])) for i in top]
+
+STOP = {"the", "a", "an", "of", "to", "and", "or", "in", "on", "for", "is", "are", "be",
+        "does", "do", "what", "how", "can", "must", "it", "its", "that", "this", "with",
+        "by", "if", "when", "which", "their", "they"}
+
+def tokenize(text):
+    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOP]
+
+class BM25Retriever:
+    def __init__(self):
+        self.ids, docs = [], []
+        for line in open("data/corpus.jsonl", encoding="utf-8"):
+            c = json.loads(line)
+            self.ids.append(c["chunk_id"])
+            docs.append(tokenize(c["text"]))
+        self.bm25 = BM25Okapi(docs)
+
+    def search(self, query, k=5):
+        scores = self.bm25.get_scores(tokenize(query))
+        top = np.argsort(-scores)[:k]
+        return [(self.ids[i], float(scores[i])) for i in top]
+
+class HybridRetriever:
+    def __init__(self, rrf_k=60, depth=50):
+        self.dense = DenseRetriever()
+        self.bm25 = BM25Retriever()
+        self.rrf_k, self.depth = rrf_k, depth
+
+    def search(self, query, k=5):
+        fused = {}
+        for retriever in (self.dense, self.bm25):
+            for rank, (cid, _) in enumerate(retriever.search(query, k=self.depth), start=1):
+                fused[cid] = fused.get(cid, 0) + 1 / (self.rrf_k + rank)
+        return sorted(fused.items(), key=lambda x: -x[1])[:k]

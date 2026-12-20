@@ -1,6 +1,6 @@
-import csv, json
+import csv, json, sys
 from pathlib import Path
-from retrieve import DenseRetriever
+from retrieve import DenseRetriever, BM25Retriever, HybridRetriever
 from answer import answer
 
 split = json.load(open("data/eval/split.json"))
@@ -8,11 +8,14 @@ dev = set(split["dev"])
 with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f) if r["qid"] in dev]
 
-retriever = DenseRetriever()
+name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever}[name]()
+
 Path("results").mkdir(exist_ok=True)
 tokens_in = tokens_out = 0
-with open("results/answers_baseline_dev.jsonl", "w", encoding="utf-8") as out:
+with open(f"results/answers_{name}_dev.jsonl", "w", encoding="utf-8") as out:
     for row in rows:
+        
         ids = [cid for cid, _ in retriever.search(row["question"], k=5)]
         text, usage, stop = answer(row["question"], ids)
         tokens_in += usage.input_tokens

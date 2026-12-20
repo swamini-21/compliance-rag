@@ -1,7 +1,7 @@
-import csv, json
+import csv, json, sys
 from collections import defaultdict
 from pathlib import Path
-from retrieve import DenseRetriever
+from retrieve import DenseRetriever, BM25Retriever, HybridRetriever
 
 split = json.load(open("data/eval/split.json"))
 dev = set(split["dev"])
@@ -9,7 +9,9 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f)
             if r["qid"] in dev and r["expected_chunk_ids"] != "NONE"]
 
-retriever = DenseRetriever()
+name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever}[name]()
+
 results = []
 for row in rows:
     expected = set(row["expected_chunk_ids"].split(";"))
@@ -41,4 +43,4 @@ for r in results:
         print(f"  {r['qid']} rank={r['rank']} expected={r['expected']} got={r['top5'][:3]}")
 
 Path("results").mkdir(exist_ok=True)
-json.dump(results, open("results/retrieval_baseline_dev.json", "w"), indent=2)
+json.dump(results, open(f"results/retrieval_{name}_dev.json", "w"), indent=2)
