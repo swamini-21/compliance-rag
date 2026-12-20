@@ -1,0 +1,43 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent / "scripts"))
+
+import streamlit as st
+from retrieve import RerankRetriever
+from answer import answer, load_chunks, IDK
+
+st.set_page_config(page_title="Banking Compliance Assistant")
+st.title("Banking Compliance Assistant")
+st.caption("Answers from Regulation E, Regulation Z and CFPB guidance, with citations. "
+           "Flags withdrawn, vacated, superseded or nullified sources. Not legal advice.")
+
+def safe(text):
+    return text.replace("$", "\\$")   # Streamlit treats $...$ as math, which breaks "$50 ... $500"
+
+@st.cache_resource
+def get_retriever():
+    return RerankRetriever()
+
+question = st.text_input("Ask a question",
+                         placeholder="How long does a consumer have to report an EFT error?")
+if question:
+    with st.spinner("Searching and answering..."):
+        hits = get_retriever().search(question, k=5)
+        text, usage, stop = answer(question, [cid for cid, _ in hits])
+
+    if text.lstrip("* ").upper().startswith("WARNING"):
+        st.warning(safe(text))
+    elif text.startswith(IDK):
+        st.info(safe(text))
+    else:
+        st.markdown(safe(text))
+
+    st.subheader("Sources")
+    chunks = load_chunks()
+    for cid, score in hits:
+        c = chunks[cid]
+        with st.expander(f"{cid} · {c['citation']} · {c['status'].upper()}"):
+            st.caption(c["doc_title"])
+            if c["status"] != "current":
+                st.error(f"Status: {c['status']} on {c.get('status_date', '')} ({c.get('status_source', '')})")
+            st.write(safe(c["text"]))
