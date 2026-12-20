@@ -41,8 +41,8 @@ class BM25Retriever:
         return [(self.ids[i], float(scores[i])) for i in top]
 
 class HybridRetriever:
-    def __init__(self, rrf_k=60, depth=50):
-        self.dense = DenseRetriever()
+    def __init__(self, rrf_k=60, depth=50, index="baseline"):
+        self.dense = DenseRetriever(index)
         self.bm25 = BM25Retriever()
         self.rrf_k, self.depth = rrf_k, depth
 
@@ -54,8 +54,8 @@ class HybridRetriever:
         return sorted(fused.items(), key=lambda x: -x[1])[:k]
 
 class RerankRetriever:
-    def __init__(self, candidates=30):
-        self.first = HybridRetriever()
+    def __init__(self, candidates=30, index="baseline"):
+        self.first = HybridRetriever(index=index)
         self.reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512, device="cuda")
         self.candidates = candidates
         self.text = {}

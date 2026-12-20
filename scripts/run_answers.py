@@ -9,7 +9,8 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f) if r["qid"] in dev]
 
 name = sys.argv[1] if len(sys.argv) > 1 else "dense"
-retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever}[name]()
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever, "hybrid_et": lambda: HybridRetriever(index="embedtext"),
+"rerank_et": lambda: RerankRetriever(index="embedtext")}[name]()
 
 Path("results").mkdir(exist_ok=True)
 tokens_in = tokens_out = 0

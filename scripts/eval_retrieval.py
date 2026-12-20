@@ -10,7 +10,8 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
             if r["qid"] in dev and r["expected_chunk_ids"] != "NONE"]
 
 name = sys.argv[1] if len(sys.argv) > 1 else "dense"
-retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever}[name]()
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever, "hybrid_et": lambda: HybridRetriever(index="embedtext"),
+"rerank_et": lambda: RerankRetriever(index="embedtext")}[name]()
 
 results = []
 for row in rows:
