@@ -9,10 +9,13 @@ IDK = "I don't know based on the provided documents."
 ID_RE = re.compile(r"\b[A-Z]{2,3}-\d{2,4}-\d{4}\b")
 client = Anthropic()
 
-name = sys.argv[1] if len(sys.argv) > 1 else "baseline"
+name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+split_name = sys.argv[2] if len(sys.argv) > 2 else "dev"
+run = sys.argv[3] if len(sys.argv) > 3 else "1"
+tag = f"{name}_{split_name}_r{run}"
 with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     qs = {r["qid"]: r for r in csv.DictReader(f)}
-answers = [json.loads(l) for l in open(f"results/answers_{name}_dev.jsonl", encoding="utf-8")]
+answers = [json.loads(l) for l in open(f"results/answers_{tag}.jsonl", encoding="utf-8")]
 
 PROMPT = """You are grading a banking compliance assistant's answer against a verified reference answer.
 Question: {q}
@@ -64,4 +67,23 @@ show("no_answer abstained", [s for s in scores if s["category"] == "no_answer"],
 show("false abstain (answerable)", answerable, lambda s: s["idk"])
 show("citations valid (non-IDK)", [s for s in scores if not s["idk"]], lambda s: s["citations_valid"] and s["cited"])
 
-json.dump(scores, open(f"results/scores_{name}_dev.json", "w"), indent=2)
+json.dump(scores, open(f"results/scores_{tag}.json", "w"), indent=2)
+
+traps = [s for s in scores if s["category"] == "trap"]
+lookups = [s for s in scores if s["category"].startswith("lookup")]
+no_ans = [s for s in scores if s["category"] == "no_answer"]
+non_idk = [s for s in scores if not s["idk"]]
+summary = {
+    "name": name, "split": split_name, "run": run,
+    "answerable": len(answerable),
+    "correct": sum(s["verdict"] == "correct" for s in answerable),
+    "partial": sum(s["verdict"] == "partial" for s in answerable),
+    "incorrect": sum(s["verdict"] == "incorrect" for s in answerable),
+    "traps": len(traps), "traps_warned": sum(s["warned"] for s in traps),
+    "lookups": len(lookups), "false_warnings": sum(s["warned"] for s in lookups),
+    "no_answer": len(no_ans), "abstained": sum(s["idk"] for s in no_ans),
+    "false_abstain": sum(s["idk"] for s in answerable),
+    "cited": len(non_idk), "citations_valid": sum(bool(s["citations_valid"] and s["cited"]) for s in non_idk),
+}
+with open("results/summary.jsonl", "a") as f:
+    f.write(json.dumps(summary) + "\n")

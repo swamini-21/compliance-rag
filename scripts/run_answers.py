@@ -3,18 +3,23 @@ from pathlib import Path
 from retrieve import DenseRetriever, BM25Retriever, HybridRetriever, RerankRetriever
 from answer import answer
 
+name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+split_name = sys.argv[2] if len(sys.argv) > 2 else "dev"
+run = sys.argv[3] if len(sys.argv) > 3 else "1"
+tag = f"{name}_{split_name}_r{run}"
+
 split = json.load(open("data/eval/split.json"))
-dev = set(split["dev"])
+dev = set(split[split_name])
 with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f) if r["qid"] in dev]
 
-name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+
 retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever, "hybrid_et": lambda: HybridRetriever(index="embedtext"),
 "rerank_et": lambda: RerankRetriever(index="embedtext")}[name]()
 
 Path("results").mkdir(exist_ok=True)
 tokens_in = tokens_out = 0
-with open(f"results/answers_{name}_dev.jsonl", "w", encoding="utf-8") as out:
+with open(f"results/answers_{tag}.jsonl", "w", encoding="utf-8") as out:
     for row in rows:
         
         ids = [cid for cid, _ in retriever.search(row["question"], k=5)]

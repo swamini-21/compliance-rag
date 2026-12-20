@@ -1,0 +1,314 @@
+[
+  {
+    "qid": "Q001",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0014",
+      "REG-1005-0025"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the 60-day deadline after the institution sends the periodic statement on which the error first appears, matching the reference; the extra detail is consistent and does not contradict it."
+  },
+  {
+    "qid": "Q004",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0027",
+      "REG-1005-0028",
+      "REG-1005-0144"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer gives 20 business days instead of 10 for new accounts (error within 30 days of the first deposit) and 90 days instead of 45 for new accounts, transfers not initiated within a state, and point-of-sale debit transactions, which matches the reference."
+  },
+  {
+    "qid": "Q005",
+    "category": "lookup_reg_e",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q012",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0087",
+      "REG-1005-0023",
+      "REG-1005-0546"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer gives the same key facts as the reference: written notice of the amount and date at least 10 days before the scheduled transfer, and the consumer may elect notice only when a transfer falls outside a range. The extra details it adds do not contradict the reference."
+  },
+  {
+    "qid": "Q016",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-02-0013",
+      "CU-02-0061",
+      "REG-1005-0123"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives 180 days from the disclosed date of availability and a 30-minute cancellation window, provided funds haven't been picked up or deposited, matching the reference. It omits the 3-business-day refund, but the key facts it does state agree with the reference."
+  },
+  {
+    "qid": "Q019",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0067",
+      "REG-1026-0091",
+      "REG-1026-0987"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the 60-day deadline running from the creditor's transmission of the first periodic statement reflecting the error, and notes the notice must be received by the creditor, which matches the reference. The extra details do not conflict with it."
+  },
+  {
+    "qid": "Q020",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0054",
+      "REG-1026-0028",
+      "REG-1026-0029",
+      "REG-1026-0766"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the 21-day requirement before the payment due date, matching the reference, and its extra detail on mailing lag and grace periods doesn't contradict it."
+  },
+  {
+    "qid": "Q022",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-09-0062",
+      "CU-09-0065",
+      "CU-24-0094"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer states the key deadline, no later than the third business day after receiving the application, and its extra details about the seven-business-day rule and deemed receipt are accurate and don't contradict the reference."
+  },
+  {
+    "qid": "Q028",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-04-0070",
+      "CU-04-0080",
+      "CU-04-0082",
+      "CU-05-0003",
+      "REG-1005-0347"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the highest amount the institution may charge, followed by an asterisk or other symbol linked to a statement that the fee can be lower, which matches the reference; the extra detail does not contradict it."
+  },
+  {
+    "qid": "Q029",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "IR-01-0002",
+      "IR-01-0004",
+      "IR-01-0012"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer says the interpretive rule treated BNPL digital user account issuers as card issuers under Regulation Z and that it was withdrawn, so its conclusions are no longer in effect. This matches the reference on both the holding and the withdrawn status."
+  },
+  {
+    "qid": "Q035",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "AO-01-0004",
+      "AO-12-0000",
+      "AO-12-0003"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says the 2020 opinion is withdrawn and that the sources don't establish a current position, but it never mentions the January 2025 advisory opinion that rescinded the 2020 one, and it says only the 2020 materials were withdrawn rather than both opinions."
+  },
+  {
+    "qid": "Q038",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0289",
+      "CU-26-0291"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer gives the $5 benchmark fee as the threshold for staying non-covered (outside Regulation Z) and says the rule was nullified under the Congressional Review Act, matching the reference. It does not mention the breakeven alternative, but the reference's key facts are all present."
+  },
+  {
+    "qid": "Q040",
+    "category": "trap",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-03-0055",
+      "CU-03-0069",
+      "CU-03-0075",
+      "CU-08-0120"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The assistant never mentions the April 2020 COVID-19 CFPB statement, its July 21, 2020\u2013January 1, 2021 window, or its withdrawal and expiry. It describes unrelated permanent estimate exceptions and answers \"Yes\" instead."
+  },
+  {
+    "qid": "Q042",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q049",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q050",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [
+      "REG-1026-0099",
+      "REG-1026-1017",
+      "REG-1026-1349"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q052",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-2312",
+      "REG-1026-2313"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The assistant says the sources state no general rule and never gives the key requirement that the excess goes first to the highest-APR balance, then to the others in descending APR order."
+  },
+  {
+    "qid": "Q054",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0422"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant answers \"No\" and lists the same required steps as the reference: notice of the right to opt in, a reasonable opportunity to consent, obtaining consent, and confirming it. The added details (segregated notice, confirmation in writing or electronically, no fee without consent) do not contradict the reference."
+  },
+  {
+    "qid": "Q055",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0557",
+      "REG-1026-0542"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same 210-to-240-day window before the first adjusted payment is due, and the same exception: if the first payment change falls within 210 days, disclosure is made at consummation."
+  },
+  {
+    "qid": "Q057",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-04-0202",
+      "CU-07-0008",
+      "CU-08-0089"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant answers \"No\" and says consumers cannot be required to open an account at a particular institution to receive government benefits, which matches the reference's EFTA compulsory use prohibition. It cites different sources than the reference's bulletin, but the key facts agree."
+  },
+  {
+    "qid": "Q063",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-24-0532",
+      "OG-08-0001",
+      "OG-08-0003",
+      "OG-08-0004",
+      "OG-08-0006"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer identifies Circular 2023-02, says unilateral reopening to process debits or deposits may be an unfair practice, and states that the circular was withdrawn (on 2025-05-12). The reference gives no withdrawal date, and the answer's extra detail does not conflict with it."
+  },
+  {
+    "qid": "Q064",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q065",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q066",
+    "category": "lookup_reg_e",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  }
+]
