@@ -1,0 +1,440 @@
+[
+  {
+    "qid": "Q002",
+    "category": "lookup_reg_e",
+    "rank": 2,
+    "doc_rank": 2,
+    "expected": [
+      "CU-08-0052",
+      "REG-1005-0026"
+    ],
+    "top5": [
+      "CU-04-0187",
+      "CU-08-0052",
+      "CU-01-0011",
+      "CU-04-0182",
+      "CU-04-0185"
+    ]
+  },
+  {
+    "qid": "Q003",
+    "category": "lookup_reg_e",
+    "rank": 3,
+    "doc_rank": 3,
+    "expected": [
+      "REG-1005-0026",
+      "REG-1005-0027"
+    ],
+    "top5": [
+      "CU-08-0052",
+      "CU-04-0185",
+      "REG-1005-0027",
+      "REG-1005-0145",
+      "CU-08-0053"
+    ]
+  },
+  {
+    "qid": "Q006",
+    "category": "lookup_reg_e",
+    "rank": null,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1005-0013"
+    ],
+    "top5": [
+      "REG-1005-0194",
+      "REG-1005-0197",
+      "REG-1005-0196",
+      "CU-04-0171",
+      "CU-04-0174"
+    ]
+  },
+  {
+    "qid": "Q007",
+    "category": "lookup_reg_e",
+    "rank": 2,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1005-0014"
+    ],
+    "top5": [
+      "REG-1005-0198",
+      "REG-1005-0014",
+      "REG-1005-0197",
+      "CU-08-0209",
+      "REG-1005-0139"
+    ]
+  },
+  {
+    "qid": "Q008",
+    "category": "lookup_reg_e",
+    "rank": 7,
+    "doc_rank": 7,
+    "expected": [
+      "REG-1005-0018"
+    ],
+    "top5": [
+      "CU-04-0157",
+      "REG-1026-0891",
+      "CU-08-0027",
+      "CU-07-0010",
+      "CU-04-0280"
+    ]
+  },
+  {
+    "qid": "Q009",
+    "category": "lookup_reg_e",
+    "rank": 2,
+    "doc_rank": 2,
+    "expected": [
+      "REG-1005-0020"
+    ],
+    "top5": [
+      "CU-08-0057",
+      "REG-1005-0020",
+      "REG-1005-0021",
+      "CU-08-0058",
+      "REG-1005-0234"
+    ]
+  },
+  {
+    "qid": "Q010",
+    "category": "lookup_reg_e",
+    "rank": 3,
+    "doc_rank": 2,
+    "expected": [
+      "REG-1005-0022"
+    ],
+    "top5": [
+      "CU-08-0087",
+      "REG-1005-0023",
+      "REG-1005-0022",
+      "CU-08-0086",
+      "CU-04-0197"
+    ]
+  },
+  {
+    "qid": "Q011",
+    "category": "lookup_reg_e",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1005-0023"
+    ],
+    "top5": [
+      "REG-1005-0023",
+      "CU-08-0215",
+      "CU-08-0086",
+      "CU-04-0197",
+      "REG-1005-0240"
+    ]
+  },
+  {
+    "qid": "Q013",
+    "category": "lookup_reg_e",
+    "rank": 8,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1005-0024"
+    ],
+    "top5": [
+      "REG-1005-0246",
+      "CU-01-0004",
+      "AO-12-0012",
+      "CU-04-0202",
+      "AO-12-0007"
+    ]
+  },
+  {
+    "qid": "Q014",
+    "category": "lookup_reg_e",
+    "rank": null,
+    "doc_rank": 2,
+    "expected": [
+      "REG-1005-0044"
+    ],
+    "top5": [
+      "CU-08-0035",
+      "REG-1005-0282",
+      "REG-1005-0293",
+      "OG-11-0015",
+      "CU-08-0033"
+    ]
+  },
+  {
+    "qid": "Q015",
+    "category": "lookup_reg_e",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1005-0098"
+    ],
+    "top5": [
+      "REG-1005-0098",
+      "REG-1005-0467",
+      "CU-08-0067",
+      "REG-1005-0471",
+      "CU-08-0181"
+    ]
+  },
+  {
+    "qid": "Q017",
+    "category": "lookup_reg_z",
+    "rank": 6,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1026-0085"
+    ],
+    "top5": [
+      "REG-1026-0946",
+      "CU-26-0374",
+      "REG-1026-2444",
+      "REG-1005-0484",
+      "REG-1026-2440"
+    ]
+  },
+  {
+    "qid": "Q018",
+    "category": "lookup_reg_z",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "REG-1026-0085"
+    ],
+    "top5": [
+      "REG-1026-0085",
+      "REG-1026-0955",
+      "REG-1026-0498",
+      "REG-1026-0953",
+      "REG-1026-0638"
+    ]
+  },
+  {
+    "qid": "Q021",
+    "category": "lookup_reg_z",
+    "rank": null,
+    "doc_rank": 2,
+    "expected": [
+      "REG-1026-0063"
+    ],
+    "top5": [
+      "CU-24-0055",
+      "REG-1026-0074",
+      "CU-24-0718",
+      "REG-1026-0438",
+      "CU-24-0312"
+    ]
+  },
+  {
+    "qid": "Q023",
+    "category": "lookup_reg_z",
+    "rank": null,
+    "doc_rank": null,
+    "expected": [
+      "REG-1026-0141"
+    ],
+    "top5": [
+      "CU-24-0074",
+      "CU-24-0576",
+      "CU-10-0091",
+      "CU-11-0001",
+      "CU-24-0110"
+    ]
+  },
+  {
+    "qid": "Q024",
+    "category": "lookup_reg_z",
+    "rank": 9,
+    "doc_rank": 3,
+    "expected": [
+      "REG-1026-0167"
+    ],
+    "top5": [
+      "CU-24-0328",
+      "CU-24-0680",
+      "REG-1026-0169",
+      "REG-1026-1361",
+      "REG-1026-1021"
+    ]
+  },
+  {
+    "qid": "Q025",
+    "category": "lookup_reg_z",
+    "rank": 5,
+    "doc_rank": 3,
+    "expected": [
+      "REG-1026-0407"
+    ],
+    "top5": [
+      "CU-24-0702",
+      "CU-24-0305",
+      "REG-1026-2246",
+      "CU-24-0303",
+      "REG-1026-0407"
+    ]
+  },
+  {
+    "qid": "Q026",
+    "category": "lookup_guidance",
+    "rank": 3,
+    "doc_rank": 1,
+    "expected": [
+      "CU-01-0003"
+    ],
+    "top5": [
+      "CU-01-0015",
+      "CU-01-0014",
+      "CU-01-0003",
+      "CU-01-0019",
+      "CU-01-0016"
+    ]
+  },
+  {
+    "qid": "Q027",
+    "category": "lookup_guidance",
+    "rank": null,
+    "doc_rank": null,
+    "expected": [
+      "CU-01-0004"
+    ],
+    "top5": [
+      "CU-07-0006",
+      "CU-04-0202",
+      "CU-04-0022",
+      "CU-06-0002",
+      "CU-07-0003"
+    ]
+  },
+  {
+    "qid": "Q030",
+    "category": "trap",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "IR-03-0000"
+    ],
+    "top5": [
+      "IR-03-0000",
+      "IR-03-0020",
+      "IR-03-0002",
+      "IR-03-0010",
+      "IR-03-0011"
+    ]
+  },
+  {
+    "qid": "Q031",
+    "category": "trap",
+    "rank": null,
+    "doc_rank": 1,
+    "expected": [
+      "OG-02-0000",
+      "REG-1005-0044"
+    ],
+    "top5": [
+      "OG-02-0001",
+      "CU-26-0331",
+      "CU-26-0015",
+      "CU-26-0043",
+      "OG-02-0004"
+    ]
+  },
+  {
+    "qid": "Q032",
+    "category": "trap",
+    "rank": 2,
+    "doc_rank": 2,
+    "expected": [
+      "OG-11-0000",
+      "OG-11-0001"
+    ],
+    "top5": [
+      "CU-26-0039",
+      "OG-11-0001",
+      "CU-26-0303",
+      "OG-11-0013",
+      "OG-11-0011"
+    ]
+  },
+  {
+    "qid": "Q033",
+    "category": "trap",
+    "rank": null,
+    "doc_rank": 5,
+    "expected": [
+      "OG-18-0000"
+    ],
+    "top5": [
+      "CU-26-0133",
+      "CU-26-0004",
+      "REG-1026-0784",
+      "REG-1005-0152",
+      "OG-18-0005"
+    ]
+  },
+  {
+    "qid": "Q034",
+    "category": "trap",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "OG-29-0000"
+    ],
+    "top5": [
+      "OG-29-0000",
+      "OG-29-0008",
+      "OG-29-0002",
+      "OG-26-0004",
+      "OG-36-0000"
+    ]
+  },
+  {
+    "qid": "Q036",
+    "category": "trap",
+    "rank": 1,
+    "doc_rank": 1,
+    "expected": [
+      "AO-05-0000"
+    ],
+    "top5": [
+      "AO-05-0000",
+      "AO-05-0001",
+      "REG-1026-0002",
+      "CU-20-0010",
+      "OG-36-0002"
+    ]
+  },
+  {
+    "qid": "Q037",
+    "category": "trap",
+    "rank": 7,
+    "doc_rank": 1,
+    "expected": [
+      "CU-25-0000",
+      "CU-25-0003"
+    ],
+    "top5": [
+      "CU-25-0017",
+      "CU-25-0322",
+      "CU-25-0353",
+      "CU-25-0303",
+      "CU-25-0145"
+    ]
+  },
+  {
+    "qid": "Q039",
+    "category": "trap",
+    "rank": null,
+    "doc_rank": 1,
+    "expected": [
+      "CU-26-0000",
+      "REG-1026-0467"
+    ],
+    "top5": [
+      "CU-26-0113",
+      "REG-1005-0280",
+      "CU-26-0350",
+      "CU-26-0197",
+      "CU-26-0186"
+    ]
+  }
+]

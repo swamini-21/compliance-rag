@@ -1,6 +1,6 @@
 import csv, json, sys
 from pathlib import Path
-from retrieve import DenseRetriever, BM25Retriever, HybridRetriever
+from retrieve import DenseRetriever, BM25Retriever, HybridRetriever, RerankRetriever
 from answer import answer
 
 split = json.load(open("data/eval/split.json"))
@@ -9,7 +9,7 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
     rows = [r for r in csv.DictReader(f) if r["qid"] in dev]
 
 name = sys.argv[1] if len(sys.argv) > 1 else "dense"
-retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever}[name]()
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever}[name]()
 
 Path("results").mkdir(exist_ok=True)
 tokens_in = tokens_out = 0

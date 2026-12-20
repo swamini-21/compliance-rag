@@ -2,7 +2,7 @@ import json
 import re
 from rank_bm25 import BM25Okapi
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer, CrossEncoder
 
 MODEL = "BAAI/bge-base-en-v1.5"
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
@@ -52,3 +52,19 @@ class HybridRetriever:
             for rank, (cid, _) in enumerate(retriever.search(query, k=self.depth), start=1):
                 fused[cid] = fused.get(cid, 0) + 1 / (self.rrf_k + rank)
         return sorted(fused.items(), key=lambda x: -x[1])[:k]
+
+class RerankRetriever:
+    def __init__(self, candidates=30):
+        self.first = HybridRetriever()
+        self.reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512, device="cuda")
+        self.candidates = candidates
+        self.text = {}
+        for line in open("data/corpus.jsonl", encoding="utf-8"):
+            c = json.loads(line)
+            self.text[c["chunk_id"]] = c["text"]
+
+    def search(self, query, k=5):
+        cands = [cid for cid, _ in self.first.search(query, k=self.candidates)]
+        scores = self.reranker.predict([(query, self.text[c]) for c in cands])
+        order = np.argsort(-scores)[:k]
+        return [(cands[i], float(scores[i])) for i in order]

@@ -1,7 +1,7 @@
 import csv, json, sys
 from collections import defaultdict
 from pathlib import Path
-from retrieve import DenseRetriever, BM25Retriever, HybridRetriever
+from retrieve import DenseRetriever, BM25Retriever, HybridRetriever, RerankRetriever
 
 split = json.load(open("data/eval/split.json"))
 dev = set(split["dev"])
@@ -10,7 +10,7 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
             if r["qid"] in dev and r["expected_chunk_ids"] != "NONE"]
 
 name = sys.argv[1] if len(sys.argv) > 1 else "dense"
-retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever}[name]()
+retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever}[name]()
 
 results = []
 for row in rows:
@@ -19,7 +19,7 @@ for row in rows:
     rank = next((i + 1 for i, cid in enumerate(got) if cid in expected), None)
     exp_docs = {e.rsplit("-", 1)[0] for e in expected}
     doc_rank = next((i + 1 for i, cid in enumerate(got) if cid.rsplit("-", 1)[0] in exp_docs), None)
-    results.append({"qid": row["qid"], "category": row["category"], "rank": rank, "doc_rank": doc_rank,
+    results.append({"qid": row["qid"], "category": row["category"], "rank": rank, "doc_rank": doc_rank, 
                     "expected": sorted(expected), "top5": got[:5]})
 
 n = len(results)
