@@ -3,6 +3,8 @@ import re
 from rank_bm25 import BM25Okapi
 import numpy as np
 from sentence_transformers import SentenceTransformer, CrossEncoder
+import torch
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 MODEL = "BAAI/bge-base-en-v1.5"
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
@@ -11,7 +13,7 @@ class DenseRetriever:
     def __init__(self, name="baseline"):
         self.vectors = np.load(f"data/index/{name}_vectors.npy")
         self.ids = json.load(open(f"data/index/{name}_ids.json"))
-        self.model = SentenceTransformer(MODEL, device="cuda")
+        self.model = SentenceTransformer(MODEL, device=DEVICE)
 
     def search(self, query, k=5):
         q = self.model.encode([QUERY_PREFIX + query], normalize_embeddings=True)[0]
@@ -56,7 +58,7 @@ class HybridRetriever:
 class RerankRetriever:
     def __init__(self, candidates=30, index="baseline"):
         self.first = HybridRetriever(index=index)
-        self.reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512, device="cuda")
+        self.reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512, device=DEVICE)
         self.candidates = candidates
         self.text = {}
         for line in open("data/corpus.jsonl", encoding="utf-8"):
