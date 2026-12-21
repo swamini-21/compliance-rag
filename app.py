@@ -1,4 +1,5 @@
 import sys
+import os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "scripts"))
 
@@ -16,7 +17,7 @@ def safe(text):
 
 @st.cache_resource
 def get_retriever():
-    return RerankRetriever()
+    return RerankRetriever(store=os.environ.get("VECTOR_STORE", "numpy"))
 
 question = st.text_input("Ask a question",
                          placeholder="How long does a consumer have to report an EFT error?")

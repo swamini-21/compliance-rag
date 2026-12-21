@@ -21,6 +21,27 @@ class DenseRetriever:
         top = np.argsort(-scores)[:k]
         return [(self.ids[i], float(scores[i])) for i in top]
 
+class ChromaRetriever:
+    """Same vectors as DenseRetriever, stored and searched in Chroma (approximate HNSW search)."""
+    def __init__(self, name="baseline", path="data/chroma"):
+        import chromadb   # imported here so the code still runs on Windows without Chroma
+        self.model = SentenceTransformer(MODEL, device=DEVICE)
+        client = chromadb.PersistentClient(path=path)
+        try:
+            self.col = client.get_collection(name)
+        except Exception:
+            self.col = client.create_collection(name, configuration={"hnsw": {"space": "cosine"}})
+        if self.col.count() == 0:
+            vectors = np.load(f"data/index/{name}_vectors.npy")
+            ids = json.load(open(f"data/index/{name}_ids.json"))
+            for i in range(0, len(ids), 1000):
+                self.col.add(ids=ids[i:i + 1000], embeddings=vectors[i:i + 1000].tolist())
+
+    def search(self, query, k=5):
+        q = self.model.encode([QUERY_PREFIX + query], normalize_embeddings=True)[0]
+        res = self.col.query(query_embeddings=[q.tolist()], n_results=k)
+        return [(cid, 1 - d) for cid, d in zip(res["ids"][0], res["distances"][0])]
+
 STOP = {"the", "a", "an", "of", "to", "and", "or", "in", "on", "for", "is", "are", "be",
         "does", "do", "what", "how", "can", "must", "it", "its", "that", "this", "with",
         "by", "if", "when", "which", "their", "they"}
@@ -43,8 +64,8 @@ class BM25Retriever:
         return [(self.ids[i], float(scores[i])) for i in top]
 
 class HybridRetriever:
-    def __init__(self, rrf_k=60, depth=50, index="baseline"):
-        self.dense = DenseRetriever(index)
+    def __init__(self, rrf_k=60, depth=50, index="baseline", store="numpy"):
+        self.dense = ChromaRetriever(index) if store == "chroma" else DenseRetriever(index)
         self.bm25 = BM25Retriever()
         self.rrf_k, self.depth = rrf_k, depth
 
@@ -56,8 +77,8 @@ class HybridRetriever:
         return sorted(fused.items(), key=lambda x: -x[1])[:k]
 
 class RerankRetriever:
-    def __init__(self, candidates=30, index="baseline"):
-        self.first = HybridRetriever(index=index)
+    def __init__(self, candidates=30, index="baseline", store="numpy"):
+        self.first = HybridRetriever(index=index, store=store)
         self.reranker = CrossEncoder("BAAI/bge-reranker-base", max_length=512, device=DEVICE)
         self.candidates = candidates
         self.text = {}
