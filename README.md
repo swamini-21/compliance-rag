@@ -4,7 +4,47 @@ A retrieval-augmented assistant that answers questions about **Regulation E** (1
 
 Its main feature: **it knows when guidance is no longer in effect.** In May 2025 the CFPB withdrew 67 guidance documents, a court vacated the 2024 credit card late-fee rule, and Congress nullified the 2024 overdraft rule. A normal RAG system would quote these as if they still applied. This one warns about them, and it says "I don't know" when the documents don't cover a question.
 
-![Warning on withdrawn guidance](docs/warning.png)
+## Demo
+
+| Cited answer | Warning on withdrawn guidance | "I don't know" when not covered |
+|---|---|---|
+| ![Cited answer](docs/answer.png) | ![Warning](docs/warning.png) | ![I don't know](docs/idk.png) |
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Ingest["Offline: data pipeline"]
+        A["eCFR API<br/>Reg E + Reg Z XML"] --> D
+        B["Federal Register / GovInfo<br/>67 withdrawn CFPB documents"] --> D
+        C["CFPB website<br/>24 current guides + vacated and nullified rules"] --> D
+        D["Manifest<br/>source + status per document"] --> E["Chunker<br/>7,658 chunks, max 2,000 chars"]
+        E --> F["corpus.jsonl<br/>text + citation + status"]
+        F --> G["bge-base embeddings<br/>NumPy index, optional Chroma"]
+        F --> H["BM25 keyword index"]
+    end
+
+    subgraph Query["Online: answering a question"]
+        Q["User question<br/>Streamlit app"] --> R1["Dense search<br/>top 50"]
+        Q --> R2["BM25 search<br/>top 50"]
+        R1 --> RRF["Reciprocal Rank Fusion"]
+        R2 --> RRF
+        RRF --> RR["Cross-encoder re-ranker<br/>top 30 to top 5"]
+        RR --> P["Prompt: 5 chunks with status<br/>rules: cite, warn, or say I don't know"]
+        P --> L["Claude Haiku 5.5"]
+        L --> OUT["Answer with citations<br/>WARNING if a source is not current"]
+    end
+
+    subgraph Eval["Evaluation"]
+        QS["75 questions<br/>dev 51, locked test 24"] --> RUN["Run each setup 3 times"]
+        RUN --> J["Rule checks + Claude Sonnet 5.5 judge"]
+        J --> SUM["Mean and range per setup"]
+    end
+
+    G -.-> R1
+    H -.-> R2
+    OUT -.-> RUN
+```
 
 ## Results (measured)
 
