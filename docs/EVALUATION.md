@@ -58,6 +58,32 @@ Measured results use exact NumPy search. Chroma is an alternative vector store: 
 - **Strict chunk-level retrieval metrics undercount.** Search often finds the right section through its commentary or a CFPB guide that restates the rule, and the answer is still correct.
 
 
+### Wrong page or misread? (per-failure classification)
+
+Every question the final system got wrong or only partly right in at least 2 of its 3 runs, classified by whether retrieval returned an expected source ("misread": the model had the right source but the answer fell short) or not ("wrong page": retrieval missed it). For traps, any chunk from the expected document counts as the right source.
+
+| Split | Question | Category | Verdicts (3 runs) | Failure type |
+|---|---|---|---|---|
+| dev | Q002 EFT error investigation days | Reg E lookup | 3 partial | misread |
+| dev | Q003 Extending an EFT investigation to 45 days | Reg E lookup | 3 partial | misread |
+| dev | Q024 Rescinding a home equity loan | Reg Z lookup | 3 partial | wrong page |
+| dev | Q026 P2P scam payment | guidance lookup | 3 incorrect | misread (reference answer error, see below) |
+| dev | Q031 Overdraft opt-in proof | trap | 3 partial | misread |
+| dev | Q061 Credit card add-on marketing | trap | 2 partial, 1 correct | misread |
+| dev | Q062 Refinanced student loans | trap | 2 partial, 1 correct | misread |
+| dev | Q069 Offsetting card debt from deposits | Reg Z lookup | 3 incorrect | wrong page |
+| dev | Q070 Ability to pay before a limit increase | Reg Z lookup | 2 partial, 1 incorrect | wrong page |
+| dev | Q071 Crediting mortgage payments | Reg Z lookup | 3 incorrect | wrong page |
+| test | Q005 Unsolicited debit card | Reg E lookup | 3 incorrect | wrong page |
+| test | Q035 Earned wage access | trap | 3 partial | misread |
+| test | Q040 Remittance COVID statement | trap | 3 incorrect | wrong page |
+| test | Q052 Allocating payments above the minimum | Reg Z lookup | 3 incorrect | wrong page |
+| test | Q066 Recurring payments authorized by phone | Reg E lookup | 3 incorrect | wrong page |
+
+**Summary:** 15 persistent failures: 8 wrong page, 7 misread. On the unseen test set, 4 of 5 are retrieval misses, so **retrieval is the main bottleneck** for new questions. The misreads are mostly "partial" answers that left out one condition from the reference answer.
+
+**Known label error (dev only):** Q026 still uses its original wording ("a scammer tricks a consumer into sending a P2P payment"), which does not match the CFPB FAQ it points to (the FAQ covers a scammer who gains access to the account). The model's hedged answer was arguably right and the reference was wrong. This affects dev scores by at most one question (2.5 points); the test set is unaffected.
+
 ## Data
 
 95 official sources, downloaded by script with a manifest recording where each came from:

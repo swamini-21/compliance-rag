@@ -62,6 +62,9 @@ flowchart TB
     OUT -.-> RUN
 ```
 
+## Deployment
+
+Deployed on AWS with Amazon ECS Express Mode (Fargate behind an HTTPS load balancer), with the image in Amazon ECR and the API key in AWS Secrets Manager. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Run it
 
