@@ -1,4 +1,4 @@
-import csv, json, sys
+import csv, json, os, sys
 from pathlib import Path
 from retrieve import DenseRetriever, BM25Retriever, HybridRetriever, RerankRetriever
 from answer import answer
@@ -8,6 +8,12 @@ split_name = sys.argv[2] if len(sys.argv) > 2 else "dev"
 run = sys.argv[3] if len(sys.argv) > 3 else "1"
 tag = f"{name}_{split_name}_r{run}"
 
+BACKUPS = {"backup": "local-only", "openai": "openai-only"}  # run name -> gateway route
+if name in BACKUPS:  # the final system, but answered by one of the LLM gateway's backup models
+    if not os.environ.get("GATEWAY_URL"):
+        sys.exit("Set GATEWAY_URL and GATEWAY_KEY first, or Claude would answer instead of the backup.")
+    os.environ["GATEWAY_ROUTE"] = BACKUPS[name]
+
 split = json.load(open("data/eval/split.json"))
 dev = set(split[split_name])
 with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
@@ -15,7 +21,8 @@ with open("data/eval/questions.csv", encoding="utf-8-sig") as f:
 
 
 retriever = {"dense": DenseRetriever, "bm25": BM25Retriever, "hybrid": HybridRetriever, "rerank": RerankRetriever, "hybrid_et": lambda: HybridRetriever(index="embedtext"),
-"rerank_et": lambda: RerankRetriever(index="embedtext")}[name]()
+"rerank_et": lambda: RerankRetriever(index="embedtext"),
+"backup": RerankRetriever, "openai": RerankRetriever}[name]()
 
 Path("results").mkdir(exist_ok=True)
 tokens_in = tokens_out = 0

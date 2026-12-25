@@ -86,6 +86,8 @@ docker run --rm -p 8501:8501 --env-file .env -e VECTOR_STORE=chroma compliance-r
 ```
 
 
+Optional: send the model calls through my [LLM gateway](https://github.com/swamini-21/llm-gateway) by setting `GATEWAY_URL` and `GATEWAY_KEY`. If Claude is down, OpenAI GPT-6 Luna answers and the app says so. I [tested two backup models](docs/EVALUATION.md#backup-model-check-llm-gateway) before choosing, and rejected the smaller one.
+
 Tests run on every push via GitHub Actions: `python -m pytest`.
 
 ChromaDB is an optional vector store (Docker only). Measured results use exact NumPy search; see [the Chroma check](docs/EVALUATION.md#chromadb-check).

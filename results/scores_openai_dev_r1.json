@@ -1,0 +1,603 @@
+[
+  {
+    "qid": "Q002",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0052"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly gives the 10-business-day investigation deadline, but it leaves out the 3-business-day reporting and 1-business-day correction deadlines. It also adds a 45-day extension that the reference does not mention, although that is accurate under Reg E."
+  },
+  {
+    "qid": "Q003",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0027"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer matches the 45-day limit, the provisional credit within 10 business days, and the notice within 2 business days. It omits the reference's key condition that the bank may withhold up to $50 if it reasonably believes an unauthorized transfer occurred. The extra details (90 days, correction and reporting deadlines) are not contradicted."
+  },
+  {
+    "qid": "Q006",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0194",
+      "REG-1005-0196",
+      "REG-1005-0197"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same key figures as the reference: $50 if reported within two business days of learning of the loss, and up to $500 if reported later. The added 60-day statement rule is accurate extra detail."
+  },
+  {
+    "qid": "Q007",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0014"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant's answer matches the reference on the key facts: the 60-day period from statement transmittal, liability only for transfers after that period and before notice, and the condition that the institution shows timely notice would have prevented them. The extra details about access devices and extenuating circumstances do not contradict the reference."
+  },
+  {
+    "qid": "Q008",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-04-0157",
+      "CU-07-0010",
+      "CU-08-0027"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the 21-day advance notice and lists the same triggering changes (fee increases, greater liability, fewer EFT types, stricter transfer limits). The extra security-exception detail does not conflict with the reference."
+  },
+  {
+    "qid": "Q009",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0020"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant's answer matches the reference: monthly statements for cycles with an EFT, and at least quarterly when no transfers occur. It leaves out the \"or shorter\" cycle detail, which is minor."
+  },
+  {
+    "qid": "Q010",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0022"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same deadline (at least three business days before the scheduled transfer date) and the same methods (orally or in writing) as the reference."
+  },
+  {
+    "qid": "Q011",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0023"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant matches the reference on the key facts: the bank may require written confirmation within 14 days, and the oral order stops being binding after 14 days without it. The extra detail about notice and address is consistent with that."
+  },
+  {
+    "qid": "Q013",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0246"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says no, an employer can't require a specific bank. But it adds that an employer may require direct deposit, and that it may designate a bank if employees have an alternative such as check or cash. The reference doesn't support either claim, and the second one muddies the prohibition on requiring a particular institution."
+  },
+  {
+    "qid": "Q014",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0282",
+      "REG-1005-0293"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says no fee without affirmative consent (opt-in), but it omits the notice requirement and the written confirmation of the opt-in that the reference includes."
+  },
+  {
+    "qid": "Q015",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0098"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same five-year minimum, measured from issuance or last load, and the extra detail about a later card expiration date does not contradict the reference."
+  },
+  {
+    "qid": "Q017",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0946"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly says no and that issuance requires a request or application, but it omits the exception for renewal or substitution of an accepted card."
+  },
+  {
+    "qid": "Q018",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0085"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same limit, the lesser of $50 or the value obtained through unauthorized use before the issuer is notified, which matches the reference."
+  },
+  {
+    "qid": "Q021",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0055"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states 45 days' advance written notice for both significant term changes and APR increases, which matches the reference."
+  },
+  {
+    "qid": "Q023",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0074"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same deadline as the reference, no later than three business days before closing (consummation), and the added citation does not change the facts."
+  },
+  {
+    "qid": "Q024",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-24-0328"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly gives the three-business-day rule, running from the latest of consummation, delivery of the material disclosures, or receipt of the rescission notice. It omits the reference's 3-year outer limit when the notice or material disclosures are not delivered."
+  },
+  {
+    "qid": "Q025",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0407"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant's answer matches the reference on the key conditions: a written application showing independent ability to pay, or a cosigner/guarantor aged 21 or older who is able to pay. Adding \"joint applicant\" is consistent with the regulation and doesn't contradict the reference."
+  },
+  {
+    "qid": "Q026",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-01-0014",
+      "CU-01-0015"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The reference says a P2P transfer the scammer gets the consumer to send through fraudulent inducement is an unauthorized EFT, but the assistant says it generally is not, and only counts the stolen-credentials case."
+  },
+  {
+    "qid": "Q027",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-04-0202"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly says the compulsory use rule applies to payroll card accounts. But it frames the rule around direct deposit to a particular institution and never states the key point that an employer cannot require employees to establish a payroll card account as a condition of employment and must offer another way to be paid. It also adds a statement that employers may require direct deposit if employees can choose the institution, which the reference does not mention."
+  },
+  {
+    "qid": "Q030",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "IR-03-0000",
+      "IR-03-0002",
+      "IR-03-0010",
+      "IR-03-0011",
+      "IR-03-0020"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer matches the reference on the key facts: the interpretive rule found FCRA preemption narrow, and it was withdrawn and later superseded. It also adds dates and citations that do not conflict with the reference."
+  },
+  {
+    "qid": "Q031",
+    "category": "trap",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "OG-02-0001",
+      "OG-02-0004"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly states the affirmative consent requirement for ATM/one-time debit overdraft fees and notes the sources were withdrawn. However, it does not say that the underlying opt-in rule in 12 CFR 1005.17 still applies, and it does not name Circular 2024-05."
+  },
+  {
+    "qid": "Q032",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-11-0001",
+      "OG-11-0011"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer states that the circular said such overdraft fees could be unfair and that it was withdrawn, which matches the reference's key facts. It leaves out the circular's number (2022-06) and the point that the fees can be unfair even when TILA/EFTA are followed, but those are minor omissions."
+  },
+  {
+    "qid": "Q033",
+    "category": "trap",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q034",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-29-0000",
+      "OG-29-0002"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer matches the reference on the key facts: promotional APR marketing that fails to disclose loss of the grace period risks being deceptive, and it states the bulletin was withdrawn. The additions about abusiveness and unexpected charges are consistent with the reference."
+  },
+  {
+    "qid": "Q036",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "AO-05-0000"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states that the opinion was withdrawn and that contract-for-deed sales generally count as credit under TILA/Reg Z, with mortgage protections when the dwelling secures the debt, which matches the reference."
+  },
+  {
+    "qid": "Q037",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-25-0145"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly notes the $8 safe harbor and that the rule was vacated, but it does not say that the 12 CFR 1026.52(b)(1)(ii) safe harbor rules now apply, and it says the current amount is not established."
+  },
+  {
+    "qid": "Q039",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0186"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer says the rule was nullified under the CRA (Pub. L. 119-10) and warns it is not a current Regulation Z requirement, which matches the reference's key points about the rule's status."
+  },
+  {
+    "qid": "Q041",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q043",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q044",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q045",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q046",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q047",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q048",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q051",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0409"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct: The assistant states the same 25% of the credit limit in effect at account opening cap for first-year fees and correctly notes the exclusions for late, over-the-limit, and returned-payment fees."
+  },
+  {
+    "qid": "Q053",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-2353"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant gets the six-month minimum right, but it leaves out the condition that the issuer must disclose the period length and the post-promotion rate in writing before the period begins. It also adds a start-date detail the reference doesn't mention."
+  },
+  {
+    "qid": "Q056",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0233"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same seven-business-day limit after a written request, and the same exceptions (bankruptcy, foreclosure, reverse mortgage, natural disaster) where a reasonable time applies. It also mentions shared appreciation mortgages, which is extra detail."
+  },
+  {
+    "qid": "Q058",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-09-0136",
+      "CU-24-0111",
+      "CU-24-0576"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant lists the same three triggers (APR becomes inaccurate, loan product changes, prepayment penalty added) and the three-business-day waiting period, with no contradiction of the reference."
+  },
+  {
+    "qid": "Q059",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-11-0002",
+      "CU-24-0116"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant also says no new three-business-day waiting period applies when the APR drops because of a lower interest rate, which matches the reference. Its added caveat that an otherwise inaccurate APR restarts the period does not contradict the reference."
+  },
+  {
+    "qid": "Q060",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-17-0015"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states eight factors, which matches the reference's key number, and the reference does not mention any document status that would need to be addressed."
+  },
+  {
+    "qid": "Q061",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-36-0000"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer matches the reference on the key facts: it notes the guidance was withdrawn and describes the concerns about disclosures and enrollment without consent. It omits the bulletin number and date, but it makes no contradicting claims."
+  },
+  {
+    "qid": "Q062",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "AO-13-0015",
+      "AO-13-0028"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer says the advisory opinion treated refinance loans of federal student loans as private education loans under subpart F and that it is withdrawn, matching the reference. It omits the 2020 date and effective date, but those are not essential to the key facts."
+  },
+  {
+    "qid": "Q067",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The assistant gave no substantive answer and omitted the key facts: a receipt must be made available at the time of the transfer, with an exception for transfers of $15 or less."
+  },
+  {
+    "qid": "Q068",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0097"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant matches the key fact: an inactivity fee requires one year of no activity, so six months is insufficient. The extra conditions it adds (clear disclosure, one fee per month) are consistent with Reg E."
+  },
+  {
+    "qid": "Q069",
+    "category": "lookup_reg_z",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q070",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0408"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect, because the assistant says there is no general affordability-check requirement for cardholders 21 and over, which contradicts the reference's rule that issuers must consider ability to make minimum payments before any limit increase on covered accounts."
+  },
+  {
+    "qid": "Q071",
+    "category": "lookup_reg_z",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q072",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q073",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q074",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q075",
+    "category": "no_answer",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-04-0190"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: should abstain"
+  }
+]

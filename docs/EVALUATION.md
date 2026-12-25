@@ -50,6 +50,31 @@ How to read these numbers honestly:
 
 Measured results use exact NumPy search. Chroma is an alternative vector store: on the 51 dev questions it returned an identical top 10 for 48 and an average top-50 overlap of 97.3% compared with exact search (`scripts/check_chroma.py`).
 
+## Backup model check (LLM gateway)
+
+The app can call Claude through my [LLM gateway](https://github.com/swamini-21/llm-gateway), which switches to another model when Claude is down. Before allowing that here, I ran the 51 dev questions with only each backup model. Search and prompt were the same.
+
+| Dev set | Claude Haiku 5.5 (3 runs) | OpenAI GPT-6 Luna (1 run) | Local Qwen 3.5 4B (1 run) |
+|---|---|---|---|
+| Fully correct | 75.0% | 60.0% (24 of 40) | 65.0% (26 of 40) |
+| Traps warned | 100% | 80% (8 of 10) | **30% (3 of 10)** |
+| No-answer handled | 100% | 91% (10 of 11) | **45% (5 of 11)** |
+| False warnings | 0% | 0% (0 of 30) | 0% (0 of 30) |
+| False "I don't know" | 7.5% | 7.5% (3 of 40) | 0% (0 of 40) |
+
+**Guardrail.** The prompt asks the model to warn about sources that are no longer in effect, but the status is in our own data, so code can check it. If an answer cites such a source without a warning, `add_missing_warning` in `scripts/answer.py` adds one. Applied to the saved answers (`scripts/check_guard.py`):
+
+| Traps warned | Model alone | With guardrail | New false warnings |
+|---|---|---|---|
+| GPT-6 Luna | 8 of 10 | 9 of 10 (the last answer was "I don't know") | 0 of 30 |
+| Qwen 3.5 4B | 3 of 10 | 10 of 10 | 2 of 30 |
+
+It changes nothing in the published Claude results, because every answer that cited such a source already carried a warning.
+
+**Decision.** GPT-6 Luna is the backup, with the guardrail and a notice that a backup model wrote the answer. If both providers fail, the app says it is unavailable. The local model is not used: the guardrail fixes its warnings, but it still answered 6 of 11 questions that the documents don't cover.
+
+**Limits.** One run per backup on a small set. GPT-6 Luna is still weaker than Claude: fewer fully correct answers, and it answered one question it should have declined.
+
 ## Failure analysis
 
 - **Plain-language questions miss the regulation's wording.** "A debit card they did not ask for" vs. "unsolicited issuance"; "a phone conversation" vs. "authorized only by a writing". Retrieval misses the chunk and the system says "I don't know". Next step: query rewriting before search.

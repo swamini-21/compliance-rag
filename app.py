@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "scripts"))
 
+import httpx2
 import streamlit as st
 from retrieve import RerankRetriever
 from answer import answer, load_chunks, IDK
@@ -24,7 +25,14 @@ question = st.text_input("Ask a question",
 if question:
     with st.spinner("Searching and answering..."):
         hits = get_retriever().search(question, k=5)
-        text, usage, stop = answer(question, [cid for cid, _ in hits])
+        try:
+            text, usage, stop = answer(question, [cid for cid, _ in hits])
+        except httpx2.HTTPError:  # only raised when the LLM gateway is in use
+            st.error("The assistant is temporarily unavailable. Please try again in a minute.")
+            st.stop()
+
+    if getattr(usage, "used_fallback", False):
+        st.info("Claude was unavailable, so a smaller backup model wrote this answer. Check it against the sources.")
 
     if text.lstrip("* ").upper().startswith("WARNING"):
         st.warning(safe(text))

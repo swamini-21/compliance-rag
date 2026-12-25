@@ -1,4 +1,7 @@
 import json
+import os
+import re
+from types import SimpleNamespace
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
@@ -31,17 +34,65 @@ def format_source(c):
             status += f"; superseded by {c['superseded_by']}"
     return f"[{c['chunk_id']}] {c['doc_title']} | {c['citation']} | status: {status}\n{c['text']}"
 
+ID_RE = re.compile(r"\b[A-Z]{2,3}-\d{2,4}-\d{4}\b")
+
+def add_missing_warning(text, chunks):
+    """Guardrail: if the answer cites a source that is no longer in effect, it must say so.
+
+    The prompt asks the model to warn, but models can forget. The status is in our own data,
+    so the code can check it for any model.
+    """
+    if text.lstrip("* ").upper().startswith("WARNING"):
+        return text
+    old = []
+    for chunk_id in dict.fromkeys(ID_RE.findall(text)):
+        c = chunks.get(chunk_id)
+        if c and c["status"] != "current":
+            date = f" on {c['status_date']}" if c.get("status_date") else ""
+            note = f"{c['doc_title']} ({c['status']}{date})"
+            if note not in old:
+                old.append(note)
+    if not old:
+        return text
+    return "WARNING: This answer cites a source that is no longer in effect: " + "; ".join(old) + ".\n\n" + text
+
 client = Anthropic()
+
+def ask_gateway(prompt):
+    """Optional: call the LLM gateway instead of Claude directly. On when GATEWAY_URL is set.
+
+    The "hosted" route tries Claude, then OpenAI. If both fail, the gateway returns an error.
+    Its small local model is not used here (see docs/EVALUATION.md).
+    """
+    import httpx2
+    r = httpx2.post(
+        os.environ["GATEWAY_URL"].rstrip("/") + "/v1/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['GATEWAY_KEY']}"},
+        json={"model": os.environ.get("GATEWAY_ROUTE", "hosted"), "max_tokens": 2048,
+              "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]},
+        timeout=90,
+    )
+    r.raise_for_status()
+    data = r.json()
+    usage = SimpleNamespace(input_tokens=data["usage"]["prompt_tokens"],
+                            output_tokens=data["usage"]["completion_tokens"],
+                            used_fallback=data["gateway"]["used_fallback"])
+    choice = data["choices"][0]
+    return choice["message"]["content"].strip(), usage, choice["finish_reason"]
 
 def answer(question, chunk_ids):
     chunks = load_chunks()
     context = "\n\n---\n\n".join(format_source(chunks[i]) for i in chunk_ids)
+    prompt = f"Sources:\n\n{context}\n\nQuestion: {question}"
+    if os.environ.get("GATEWAY_URL"):
+        text, usage, stop = ask_gateway(prompt)
+        return add_missing_warning(text, chunks), usage, stop
     resp = client.messages.create(
         model=MODEL,
         max_tokens=2048,
         system=SYSTEM,
         output_config={"effort": "low"},
-        messages=[{"role": "user", "content": f"Sources:\n\n{context}\n\nQuestion: {question}"}],
+        messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(b.text for b in resp.content if b.type == "text").strip()
-    return text, resp.usage, resp.stop_reason
+    return add_missing_warning(text, chunks), resp.usage, resp.stop_reason
