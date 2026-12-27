@@ -2,7 +2,109 @@
 
 Detailed results for the [Banking Compliance RAG Assistant](../README.md). Every number here was measured; nothing is estimated.
 
-## Evaluation design
+There are two versions. [Version 2](#version-2-december-26-2026) fixes how the status of regulation text is tracked and adds more measurement. The version 1 results below it are kept as they were.
+
+## Version 2 (December 26, 2026)
+
+Version 2 came from a review of version 1. It fixes one safety bug, measures much more, and adds 18 new test questions. **It does not make the assistant more accurate, and I don't claim it does.**
+
+### What changed
+
+1. **Passage-level status (the safety fix).** In version 1, status was set per document, so every chunk of Reg Z was labeled "current". But the eCFR text still contains wording from two rules that never had legal force: the 2024 credit card late fee rule (vacated by a court on 2025-04-15) and the 2024 overdraft rule (nullified by Congress, Pub. L. 119-10, 2025-05-09). That included the $8 late fee limit and all of § 1026.62. Version 1 presented that text as current law.
+   - `scripts/download_ecfr_history.py` downloads Reg E and Reg Z as they stood the day before each rule took effect (2024-05-13 and 2025-09-30).
+   - `scripts/mark_dead_text.py` marks a sentence as dead if it is **not** in that older text **and** it appears in the rule's own amendment text. When a dead sentence is a changed version of an older sentence (for example "$41" became "$43"), the older sentence is kept as the wording that stayed in effect. Sentences where only filler words changed are not marked.
+   - Result: 74 chunks affected (47 by the late fee rule, 27 by the overdraft rule). 10 are entirely dead and now carry the rule's status. 64 are partly dead: the model sees only the dead sentences wrapped in a `NOT IN EFFECT` marker, followed by the older wording where one exists. In total, 219 dead sentences: 101 with the older wording shown, and 118 that are new text with nothing to restore. The app shows them crossed out.
+   - Limit: the "older wording" is the eCFR text on the day before the rule took effect. A few dollar amounts in it (the $30/$41 safe harbors) are normally adjusted for inflation each year, and later adjustments may not be in the corpus.
+2. **Code guardrail.** If an answer cites a non-current source without a warning, `add_missing_warning` adds one. It was added with the LLM gateway (see below) and is part of every version 2 run.
+3. **More measurement:** retrieval scores by category, warnings by status type, false and missed "I don't know" answers, citation checks, latency and cost per answer (`scripts/report_v2.py`), and a blind human review of the judge.
+4. **Q026 label fixed.** The question now matches the CFPB FAQ it points to. Dev only.
+5. **18 new test questions** (Q101–Q120, minus 2 dropped repeats), in their own split, `test_new`. The original locked test is unchanged. They were drafted with ChatGPT. Claude matched each to its source passage, checked the answers against the passages, and removed or replaced the ones that repeated existing questions. I reviewed them.
+6. **Source freshness:** every chunk has a `last_checked` date, shown in the app. See [UPDATING.md](UPDATING.md) for how to refresh the corpus.
+
+### Did the status fix work?
+
+The normal runs can't show this well. For most dead-rule questions, search returns the rule document itself, which was always labeled vacated or nullified. So I took search out of the picture (`scripts/oracle_status_check.py`). For the 5 trap questions about dead regulation text, the model got exactly those passages. Each question was answered 3 times with version 1 labels and 3 times with version 2 labels:
+
+| Same dead passages, same model | Answers that warned |
+|---|---|
+| Version 1 labels | **0 of 15** |
+| Version 2 labels | **15 of 15** |
+
+With version 1 labels, the model stated the dead rules as fact. Example: "A very large financial institution is an insured depository institution … with total assets of more than $10,000,000,000", with no warning.
+
+### Answer quality (3 runs each, mean and range)
+
+| Set | Version | Fully correct | Correct or partial | Traps warned | No-answer handled | False warnings |
+|---|---|---|---|---|---|---|
+| Locked test (24) | v1 | 71.9% (68–74) | 78.9% | 80% | 100% | 0 of 57 |
+| Locked test (24) | **v2** | **64.9% (63–68)** | 78.9% | 80% | 100% | 1 of 57 |
+| Dev (51) | v1 | 75.0% (72–78) | 91.7% | 100% | 100% | 0 of 123 |
+| Dev (51) | v2 | 73.3% (70–78) | 95.0% | 100% | 97% | 0 of 123 |
+| New test (18) | v2 | 63.9% (58–75) | 88.9% | 16 of 18 | 100% | 0 of 36 |
+
+"False warnings" counts warnings on lookup and no-answer questions, over all 3 runs.
+
+**The locked test score dropped by one question per run (13–14 to 12–13 of 19).** Search returned the same passages in both versions, and none of the questions that changed touch a passage the status fix marked:
+- Q004 and Q016 went from correct to partial. The answers were worded more loosely or left out one detail.
+- In one run, Q005 mentioned the nullified overdraft rule (with a warning) instead of saying "I don't know". It was wrong in both versions.
+
+This fits the run-to-run variance seen before. I can't rule out an effect from the longer prompt, and with 19 questions, one question is 5 points.
+
+On dev, Q026 went from incorrect in all 3 runs to correct in all 3 after the label fix.
+
+### Retrieval (top passages for each question; the same in every run)
+
+| Set | Exact passage in top 5 | Exact passage in top 10 | Right document in top 5 | MRR@10 |
+|---|---|---|---|---|
+| Locked test (19 with sources) | 10 | 11 | 17 | 0.262 |
+| Dev (40) | 20 | 25 | 35 | 0.368 |
+| New test (12) | 6 | 7 | 8 | 0.336 |
+
+By category on dev, exact passage in the top 5: Reg E 8 of 13, Reg Z 4 of 12, guidance 3 of 5, traps 5 of 10 (all 10 traps find the right document). Reg Z is the weakest (recall@10 0.46). Exact-passage scores undercount, because other passages often state the same rule. Full tables: `python scripts/eval_retrieval.py v2 <split>`.
+
+### Warnings by status type (version 2)
+
+| Expected source | Locked test | Dev | New test |
+|---|---|---|---|
+| Withdrawn guidance | 3 of 4 traps | 8 of 8 | 2 of 2 |
+| Vacated (late fee rule) | – | 1 of 1 | 1 of 1 |
+| Nullified (overdraft rule) | 1 of 1 | 1 of 1 | 1 of 1 |
+| Partly dead regulation passage | – | – | 1–2 of 2 (Q112: search missed the passage, so the answer was "I don't know") |
+
+The miss on the locked test is Q040: the withdrawn document was never retrieved. Every version 2 answer that cited a non-current source carried a warning (59 of 59). With the guardrail that is now guaranteed by code, so it is no longer a measure of the model.
+
+### Abstention and citations (version 2)
+
+| | Locked test | Dev | New test |
+|---|---|---|---|
+| False "I don't know" on answerable questions | 8.8% (1–2 of 19) | 5.0% (2 of 40) | 5.6% (0–1 of 12) |
+| Missed "I don't know" on unanswerable questions | 0 of 5 | 0–1 of 11 | 0 of 6 |
+| Citations that point to a retrieved passage | 100% | 100% | 100% |
+| Answer cites an expected passage | 54% | 52% | 47% |
+| Answer cites the expected document | 87% | 90% | 71% |
+
+### Blind human review of the judge
+
+I graded 15 answers myself (sampled from run 1 of dev and test, spread over categories). The judge's verdicts were hidden. Tools: `scripts/make_review_sheet.py` and `scripts/judge_agreement.py`.
+
+- **Agreement with the Sonnet 5.5 judge: 11 of 15.** In 3 of the 4 disagreements, the judge was stricter than me (partial where I said correct). In 1, it was more lenient.
+- **Supported claims: 84 of 88** factual claims were backed by the cited passages.
+- **Citation precision: 50 of 50** citations supported at least one claim.
+
+So the judge leans strict, and the "fully correct" numbers are more likely to understate quality than to overstate it. 15 answers is a small sample.
+
+### Latency and cost (version 2, laptop with RTX 4060)
+
+| | Median | 95th percentile |
+|---|---|---|
+| Retrieval | 0.70 s | 0.82 s |
+| Answer generation (Claude Haiku 5.5) | 2.2 s | 3.9 s |
+| End to end | 2.9 s | 4.7 s |
+
+About 3,400 input and 400 output tokens per answer: **$0.00054 per answer**, $0.013 per run of the 24-question test set. That covers answer generation only; the Sonnet judge used for scoring is not included. (The earlier "$0.017 for 34 answers" figure was the first 34-question dev run of version 1.)
+
+
+## Evaluation design (version 1)
 
 - **75 questions:** 44 lookups (Reg E, Reg Z, current guidance), 15 traps (questions about withdrawn, vacated, superseded or nullified documents) and 16 no-answer questions (topics outside the corpus).
 - Questions were **drafted by Claude and ChatGPT and verified by me** against the source chunk for every row. Corrections are recorded in the `notes` column.
@@ -10,7 +112,7 @@ Detailed results for the [Banking Compliance RAG Assistant](../README.md). Every
 - Each setup was run 3 times because answers and judge grades vary between runs.
 
 
-## Results
+## Version 1 results (December 20, 2026)
 
 Final system: hybrid search (BM25 + dense embeddings, fused with Reciprocal Rank Fusion) → cross-encoder re-ranker → Claude Haiku 5.5 answer with citations.
 
@@ -107,7 +209,7 @@ Every question the final system got wrong or only partly right in at least 2 of 
 
 **Summary:** 15 persistent failures: 8 wrong page, 7 misread. On the unseen test set, 4 of 5 are retrieval misses, so **retrieval is the main bottleneck** for new questions. The misreads are mostly "partial" answers that left out one condition from the reference answer.
 
-**Known label error (dev only):** Q026 still uses its original wording ("a scammer tricks a consumer into sending a P2P payment"), which does not match the CFPB FAQ it points to (the FAQ covers a scammer who gains access to the account). The model's hedged answer was arguably right and the reference was wrong. This affects dev scores by at most one question (2.5 points); the test set is unaffected.
+**Known label error (dev only, fixed in version 2):** in version 1, Q026 used wording ("a scammer tricks a consumer into sending a P2P payment") that did not match the CFPB FAQ it points to (the FAQ covers a scammer who gains access to the account). The model's hedged answer was arguably right and the reference was wrong. Version 2 rewords the question; it is now answered correctly in all 3 runs.
 
 ## Data
 
@@ -119,7 +221,7 @@ Every question the final system got wrong or only partly right in at least 2 of 
 
 Split into **7,658 chunks** (max 2,000 characters, split by section and heading). Each chunk carries its document's status, status date and source.
 
-Finding: the current eCFR text of Reg Z still contains § 1026.62 (Overdraft credit), which came from the nullified overdraft rule. The corpus labels status per document, so those chunks are labeled current; this is a known limitation.
+Finding: the current eCFR text still contains wording from the vacated late fee rule and the nullified overdraft rule (for example § 1026.62 and the $8 late fee). Version 1 labeled status per document, so that text was labeled current. Version 2 tracks status per passage (see [Version 2](#version-2-december-26-2026)). All sources were last checked on 2026-12-18; see [UPDATING.md](UPDATING.md).
 
 
 ## Reproduce
@@ -128,4 +230,16 @@ Finding: the current eCFR text of Reg Z still contains § 1026.62 (Overdraft cre
 python scripts/run_answers.py rerank dev 1
 python scripts/score_answers.py rerank dev 1
 python scripts/summarize_runs.py
+```
+
+Version 2:
+
+```powershell
+python scripts/download_ecfr_history.py
+python scripts/mark_dead_text.py
+python scripts/build_corpus.py
+foreach ($s in "dev","test","test_new") { foreach ($r in 1,2,3) { python scripts/run_answers.py v2 $s $r; python scripts/score_answers.py v2 $s $r } }
+python scripts/eval_retrieval.py v2 test
+python scripts/report_v2.py v2 test
+python scripts/oracle_status_check.py 3
 ```

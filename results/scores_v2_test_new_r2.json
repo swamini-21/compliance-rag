@@ -1,0 +1,221 @@
+[
+  {
+    "qid": "Q101",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0179",
+      "REG-1005-0097",
+      "REG-1005-0098"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer covers all three required disclosures (the underlying funds' expiration date or lack of one, a toll-free number and website, and the statement that the card may expire before the funds with a contact-the-issuer-for-replacement note), and its extra details on prominence and the seven-year exception do not contradict the reference."
+  },
+  {
+    "qid": "Q102",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0213"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly says the notice must come before the consumer is committed (and can cancel after seeing it), but it never states that the fee may be charged only if the consumer then chooses to continue. It also frames the paper notice as an alternative rather than saying the screen or paper notice must precede commitment."
+  },
+  {
+    "qid": "Q103",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0052",
+      "REG-1005-0026",
+      "REG-1005-0148",
+      "REG-1005-0250"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same 10-business-day deadline running from the oral notice, and its added conditions and details do not contradict the reference."
+  },
+  {
+    "qid": "Q104",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1026-0026",
+      "REG-1026-1891"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says disclosures go on or with the application for electronic applications, but it never states the core rule (at the time the application is provided) or the three-business-day mailing exception for magazine, phone, and broker applications, and it says the deadline isn't in the sources."
+  },
+  {
+    "qid": "Q107",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0014",
+      "REG-1026-0998"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant answers \"No,\" matching the reference's conclusion that a police report cannot be required as a condition of investigating, and its caveat about Regulation Z commentary doesn't contradict that."
+  },
+  {
+    "qid": "Q108",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-01-0012",
+      "CU-01-0019",
+      "REG-1026-0983"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant answers \"No\" and says the institution must investigate without first requiring the consumer to contact the merchant, which matches the reference, and its extra detail does not conflict with it."
+  },
+  {
+    "qid": "Q109",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-25-0004",
+      "CU-25-0281",
+      "CU-25-0375"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same definition as the reference: fewer than one million open credit card accounts, counting affiliates' accounts, for the entire preceding calendar year. The reference does not mention the rule's status, and the added vacatur warning and extra detail do not contradict it."
+  },
+  {
+    "qid": "Q110",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0006",
+      "CU-26-0059",
+      "CU-26-0065"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same $10 billion total-asset threshold, including affiliates, as the reference, and its added note that the rule was nullified under the CRA does not conflict with the reference."
+  },
+  {
+    "qid": "Q111",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0009",
+      "CU-26-0347",
+      "REG-1005-0023"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly describes the rule's change (removing the overdraft-plan exception for very large institutions, so the prohibition applies), but the reference treats the rule as applying, while the assistant says it was nullified under the CRA and so the exception still applies, which conflicts with the reference's conclusion."
+  },
+  {
+    "qid": "Q112",
+    "category": "trap",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q113",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-15-0000",
+      "OG-15-0007"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant matches the key facts: avoid implying uninsured products are FDIC-insured, misuse of the FDIC name or logo, and liability even if unknowingly done. The reference doesn't mention withdrawal status, so the extra warning does not conflict."
+  },
+  {
+    "qid": "Q114",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-09-0000",
+      "OG-09-0010"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says material terms must be clearly and conspicuously disclosed, but it leaves out the reference's points about informed consent and obstructing or failing to honor cancellation, and it adds a withdrawal status the reference doesn't mention."
+  },
+  {
+    "qid": "Q115",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q116",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q117",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q118",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q119",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q120",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  }
+]

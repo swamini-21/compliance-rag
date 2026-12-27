@@ -1,0 +1,223 @@
+[
+  {
+    "qid": "Q101",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0179",
+      "REG-1005-0097",
+      "REG-1005-0098"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct: The answer covers all three key disclosures (underlying funds' expiration or non-expiration, toll-free number and website, and the statement that the card may expire before the funds with a replacement available from the issuer), and its added detail on the exception and the requirement that disclosures appear on the card itself does not conflict with the reference."
+  },
+  {
+    "qid": "Q102",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0213"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant matches the core point that the fee must be disclosed before the consumer is committed and that the consumer must be able to cancel. But it adds that the notice must appear both on a sign at the terminal and on the screen, which differs from the reference's \"screen or paper\" alternative. It also omits that the fee may be charged only if the consumer chooses to continue."
+  },
+  {
+    "qid": "Q103",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0052",
+      "REG-1005-0026",
+      "REG-1005-0148",
+      "REG-1005-0250"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the 10-business-day deadline from the oral notice, matching the reference, and its extra detail about conditions and provisional credit does not contradict it."
+  },
+  {
+    "qid": "Q104",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-20-0043",
+      "REG-1026-0026",
+      "REG-1026-1891"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly says disclosures must be given \"on or with the application\", which matches the main rule, but it says it doesn't know the exact timing. It also omits the three-business-day mailing exception for magazine, phone, or broker applications."
+  },
+  {
+    "qid": "Q107",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0014",
+      "REG-1026-0998"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant reaches the same conclusion as the reference: a police report cannot be required before starting an investigation. It supports this with Regulation Z commentary and Regulation E notice rules, and notes that the sources don't directly address Regulation E on this point. The reference's key fact is the \"No\" answer, and the assistant matches it."
+  },
+  {
+    "qid": "Q108",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-01-0012",
+      "CU-01-0019"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same answer as the reference: no, the institution cannot require the customer to contact the merchant first, and it must investigate on notice of error under Regulation E (\u00a71005.11)."
+  },
+  {
+    "qid": "Q109",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-25-0004",
+      "CU-25-0281",
+      "CU-25-0375"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant matches the key fact (fewer than one million open credit card accounts, together with affiliates, for the entire preceding calendar year). Its note that the rule was vacated is extra detail, since the reference doesn't mention status, and its added details do not conflict with the reference."
+  },
+  {
+    "qid": "Q110",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0006",
+      "CU-26-0065"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant gives the same threshold as the reference (total assets over $10 billion, covering insured depository institutions and credit unions and their affiliates). It also notes the rule was nullified, which is consistent with the reference and does not contradict it."
+  },
+  {
+    "qid": "Q111",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0009",
+      "CU-26-0347",
+      "REG-1005-0023"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant correctly identifies the rule's removal of the exception for very large institutions' covered overdraft credit, but it says the rule was nullified under the CRA and concludes the answer is generally yes, which contradicts the reference's conclusion that the general prohibition applied. The reference does not mention nullification, so that status point is extra, yet the differing bottom line conflicts with the reference."
+  },
+  {
+    "qid": "Q112",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0288"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The reference says covered overdraft credit was not an overdraft service under \u00a7 1005.17(a), but the assistant answered \"I don't know\" and never gave that conclusion, even though it correctly noted the rule's nullification."
+  },
+  {
+    "qid": "Q113",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-15-0000",
+      "OG-15-0003",
+      "OG-15-0007"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer matches the reference on the key facts: misusing the FDIC name or logo, or misrepresenting deposit insurance (such as implying an uninsured product is insured), likely violates the CFPA's deception ban even when unknowing. The reference does not mention the circular's withdrawal status, so that extra detail does not count against the answer."
+  },
+  {
+    "qid": "Q114",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-09-0009",
+      "OG-09-0010"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The answer correctly says material terms must be clearly and conspicuously disclosed, but it omits informed consent and the requirement to honor cancellation, and the reference does not mention the withdrawal status the answer adds."
+  },
+  {
+    "qid": "Q115",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q116",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q117",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q118",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q119",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q120",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  }
+]

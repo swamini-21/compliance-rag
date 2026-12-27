@@ -1,21 +1,16 @@
 ﻿item,qid,split,category,my_verdict,claims_total,claims_supported,citations_total,citations_that_support_a_claim,notes
-1,Q062,dev,trap,,,,5,,
-2,Q056,dev,lookup_reg_z,,,,4,,
-3,Q052,test,lookup_reg_z,,,,1,,
-4,Q027,dev,lookup_guidance,,,,4,,
-5,Q030,dev,trap,,,,4,,
-6,Q007,dev,lookup_reg_e,,,,4,,
-7,Q058,dev,lookup_guidance,,,,3,,
-8,Q013,dev,lookup_reg_e,,,,3,,
-9,Q036,dev,trap,,,,3,,
-10,Q017,dev,lookup_reg_z,,,,1,,
-11,Q025,dev,lookup_reg_z,,,,2,,
-12,Q059,dev,lookup_guidance,,,,5,,
-13,Q068,dev,lookup_reg_e,,,,2,,
-14,Q032,dev,trap,,,,5,,
-15,Q035,test,trap,,,,2,,
-16,Q067,dev,lookup_reg_e,,,,3,,
-17,Q024,dev,lookup_reg_z,,,,3,,
-18,Q003,dev,lookup_reg_e,,,,3,,
-19,Q057,test,lookup_guidance,,,,3,,
-20,Q060,dev,lookup_guidance,,,,3,,
+1,Q032,dev,trap,correct,10,9,5,5,One citation appears redundant or does not independently establish a distinct claim; the core answer and withdrawal/nullification warnings are supported.
+2,Q013,dev,lookup_reg_e,correct,5,5,3,3,
+3,Q020,test,lookup_reg_z,correct,4,4,3,3,
+4,Q017,dev,lookup_reg_z,correct,4,4,1,1,"The cited interpretation supports the credit-card rule, unsolicited non-credit-card exception, and authorized-user cards."
+5,Q058,dev,lookup_guidance,correct,8,8,3,3,
+6,Q039,dev,trap,partial,7,6,2,2,"Correctly warns that the rule was nullified. One detail describes the CARD Act treatment as proposed, although the cited text is the final rule; also gives more detail than the reference asks."
+7,Q007,dev,lookup_reg_e,correct,5,5,4,4,
+8,Q024,dev,lookup_reg_z,partial,7,5,3,3,"Gives the general rescission period and exceptions, but the claim that a higher-priced mortgage loan with a nonconforming prepayment penalty has a three-year rescission right is not supported by the cited passages."
+9,Q002,dev,lookup_reg_e,partial,4,4,3,3,"Core investigation timing is supported, but the answer omits the reference fact that an error must be corrected within one business day after determination."
+10,Q027,dev,lookup_guidance,correct,6,6,3,3,
+11,Q028,test,lookup_guidance,correct,6,6,5,5,
+12,Q006,dev,lookup_reg_e,correct,7,7,4,4,
+13,Q026,dev,lookup_guidance,correct,5,5,4,4,
+14,Q021,dev,lookup_reg_z,correct,5,5,3,3,
+15,Q035,test,trap,correct,5,5,4,4,

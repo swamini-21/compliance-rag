@@ -1,0 +1,247 @@
+{
+  "name": "v2",
+  "split": "test_new",
+  "runs": 3,
+  "correct": {
+    "per_run": [
+      7,
+      7,
+      9
+    ],
+    "of": [
+      12,
+      12,
+      12
+    ]
+  },
+  "correct + partial": {
+    "per_run": [
+      11,
+      11,
+      10
+    ],
+    "of": [
+      12,
+      12,
+      12
+    ]
+  },
+  "retrieval": {
+    "lookup_guidance": {
+      "n": 2,
+      "hit1": 1,
+      "hit5": 1,
+      "doc5": 1,
+      "recall5": 0.5,
+      "mrr5": 0.5
+    },
+    "lookup_reg_e": {
+      "n": 3,
+      "hit1": 0,
+      "hit5": 2,
+      "doc5": 3,
+      "recall5": 0.67,
+      "mrr5": 0.222
+    },
+    "lookup_reg_z": {
+      "n": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "doc5": 1,
+      "recall5": 0.0,
+      "mrr5": 0.0
+    },
+    "trap": {
+      "n": 6,
+      "hit1": 2,
+      "hit5": 3,
+      "doc5": 3,
+      "recall5": 0.5,
+      "mrr5": 0.367
+    },
+    "ALL": {
+      "n": 12,
+      "hit1": 3,
+      "hit5": 6,
+      "doc5": 8,
+      "recall5": 0.5,
+      "mrr5": 0.322
+    }
+  },
+  "traps warned: nullified": {
+    "per_run": [
+      1,
+      1,
+      1
+    ],
+    "of": [
+      1,
+      1,
+      1
+    ]
+  },
+  "traps warned: partly not in effect": {
+    "per_run": [
+      2,
+      1,
+      1
+    ],
+    "of": [
+      2,
+      2,
+      2
+    ]
+  },
+  "traps warned: vacated": {
+    "per_run": [
+      1,
+      1,
+      1
+    ],
+    "of": [
+      1,
+      1,
+      1
+    ]
+  },
+  "traps warned: withdrawn": {
+    "per_run": [
+      2,
+      2,
+      2
+    ],
+    "of": [
+      2,
+      2,
+      2
+    ]
+  },
+  "false warnings (lookups + no-answer)": {
+    "per_run": [
+      0,
+      0,
+      0
+    ],
+    "of": [
+      12,
+      12,
+      12
+    ]
+  },
+  "answers citing a non-current source: warned": {
+    "per_run": [
+      6,
+      5,
+      5
+    ],
+    "of": [
+      6,
+      5,
+      5
+    ]
+  },
+  "answers citing a partly-dead passage: warned": {
+    "per_run": [
+      1,
+      1,
+      1
+    ],
+    "of": [
+      1,
+      1,
+      1
+    ]
+  },
+  "false 'I don't know' on answerable": {
+    "per_run": [
+      0,
+      1,
+      1
+    ],
+    "of": [
+      12,
+      12,
+      12
+    ]
+  },
+  "missed 'I don't know' on unanswerable": {
+    "per_run": [
+      0,
+      0,
+      0
+    ],
+    "of": [
+      6,
+      6,
+      6
+    ]
+  },
+  "citations point to retrieved passages": {
+    "per_run": [
+      12,
+      11,
+      11
+    ],
+    "of": [
+      12,
+      11,
+      11
+    ]
+  },
+  "answer cites an expected passage": {
+    "per_run": [
+      5,
+      6,
+      5
+    ],
+    "of": [
+      12,
+      11,
+      11
+    ]
+  },
+  "answer cites the expected document": {
+    "per_run": [
+      8,
+      8,
+      8
+    ],
+    "of": [
+      12,
+      11,
+      11
+    ]
+  },
+  "cited passages from an expected document": {
+    "per_run": [
+      16,
+      15,
+      15
+    ],
+    "of": [
+      29,
+      28,
+      30
+    ]
+  },
+  "latency": {
+    "retrieval_s": {
+      "p50": 0.703,
+      "p95": 0.822
+    },
+    "generation_s": {
+      "p50": 1.856,
+      "p95": 4.046
+    },
+    "total_s": {
+      "p50": 2.666,
+      "p95": 4.845
+    }
+  },
+  "cost": {
+    "per_answer": 0.0005229592592592593,
+    "per_run": 0.009413266666666668,
+    "tokens_in": 3420.0555555555557,
+    "tokens_out": 361.9074074074074
+  }
+}

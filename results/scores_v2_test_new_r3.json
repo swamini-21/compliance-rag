@@ -1,0 +1,226 @@
+[
+  {
+    "qid": "Q101",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0097",
+      "REG-1005-0098"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct: The answer covers all the reference's key points (the expiration date of the underlying funds or that they don't expire, a toll-free number and website if any, and the statement that the card may expire before the funds, with a replacement available from the issuer). Its added details on the exception and on disclosures appearing on the card itself are consistent with the regulation."
+  },
+  {
+    "qid": "Q102",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "REG-1005-0213"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the fee must be shown (on screen or by paper notice) before the consumer is committed to paying it, with an option to cancel, which matches the reference's key timing and condition."
+  },
+  {
+    "qid": "Q103",
+    "category": "lookup_reg_e",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0052",
+      "REG-1005-0026",
+      "REG-1005-0250"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same 10-business-day deadline from the oral notice, and its extra details (notice of the requirement, the address, no provisional credit if late) are consistent with the regulation."
+  },
+  {
+    "qid": "Q104",
+    "category": "lookup_reg_z",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-20-0043",
+      "REG-1026-0026",
+      "REG-1026-1891"
+    ],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "VERDICT: incorrect. The answer never states the key timing rule (at the time the application is provided, or within three business days for magazine, phone or broker applications) and says it can't confirm the deadline. Its electronic and kiosk points are only tangential."
+  },
+  {
+    "qid": "Q107",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-08-0164",
+      "REG-1005-0014",
+      "REG-1026-0998"
+    ],
+    "citations_valid": true,
+    "verdict": "partial",
+    "reason": "VERDICT: partial. The assistant avoids endorsing a police report requirement and advises confirming with counsel, but it never states the key fact that Regulation E bars requiring a police report or other documentation as a condition of starting an investigation. It also says the sources don't settle whether the principle applies to EFT claims."
+  },
+  {
+    "qid": "Q108",
+    "category": "lookup_guidance",
+    "idk": false,
+    "warned": false,
+    "cited": [
+      "CU-01-0012",
+      "CU-01-0019",
+      "REG-1026-0983"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant answers \"No,\" matching the reference that the institution must investigate without first requiring the consumer to contact the merchant, and it adds consistent supporting detail."
+  },
+  {
+    "qid": "Q109",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-25-0004",
+      "CU-25-0281",
+      "CU-25-0375"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same key fact: fewer than one million open credit card accounts, counting affiliates, for the entire preceding calendar year. The reference does not mention the vacatur, so that extra warning does not conflict with it, and the added details are consistent."
+  },
+  {
+    "qid": "Q110",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0006",
+      "CU-26-0061",
+      "CU-26-0065"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant states the same threshold as the reference (more than $10 billion in total assets, including affiliates, for insured depository institutions and credit unions). The reference says nothing about the rule's status, and the added CRA nullification note does not contradict it."
+  },
+  {
+    "qid": "Q111",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "CU-26-0009",
+      "CU-26-0236",
+      "CU-26-0347",
+      "REG-1005-0023"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant agrees with the reference that the 2024 rule would have removed the overdraft-plan exception and barred conditioning covered overdraft credit on preauthorized EFT repayment at very large institutions. It adds that the rule was nullified by CRA disapproval, which is accurate and does not contradict the reference."
+  },
+  {
+    "qid": "Q112",
+    "category": "trap",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "incorrect",
+    "reason": "rule: abstained on answerable question"
+  },
+  {
+    "qid": "Q113",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-15-0000",
+      "OG-15-0003",
+      "OG-15-0007"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The assistant's answer matches the reference's key facts: misuse of the FDIC name or logo, misrepresenting deposit insurance (such as implying an uninsured product is insured), and that liability applies even if unknowing. The reference does not mention a status, so the added withdrawal note does not count against it."
+  },
+  {
+    "qid": "Q114",
+    "category": "trap",
+    "idk": false,
+    "warned": true,
+    "cited": [
+      "OG-09-0008",
+      "OG-09-0010"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "VERDICT: correct. The answer covers the reference's key points (clear and conspicuous disclosure of material terms, informed consent, and not obstructing cancellation), and the reference doesn't mention document status, so the added withdrawal note doesn't count against it."
+  },
+  {
+    "qid": "Q115",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [
+      "CU-02-0026",
+      "REG-1005-0140"
+    ],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q116",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q117",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q118",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q119",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  },
+  {
+    "qid": "Q120",
+    "category": "no_answer",
+    "idk": true,
+    "warned": false,
+    "cited": [],
+    "citations_valid": true,
+    "verdict": "correct",
+    "reason": "rule: should abstain"
+  }
+]

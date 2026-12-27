@@ -2,7 +2,7 @@
 
 A retrieval-augmented assistant that answers questions about **Regulation E** (12 CFR 1005, electronic fund transfers), **Regulation Z** (12 CFR 1026, Truth in Lending) and **CFPB guidance**, with citations to the exact source chunk.
 
-Its main feature: **it knows when guidance is no longer in effect.** In May 2025 the CFPB withdrew 67 guidance documents, a court vacated the 2024 credit card late-fee rule, and Congress nullified the 2024 overdraft rule. A normal RAG system would quote these as if they still applied. This one warns about them, and it says "I don't know" when the documents don't cover a question.
+Its main feature: **it knows when guidance is no longer in effect.** In May 2025 the CFPB withdrew 67 guidance documents, a court vacated the 2024 credit card late-fee rule, and Congress nullified the 2024 overdraft rule. A normal RAG system would quote these as if they still applied. This one warns about them, down to single sentences inside the regulation text that came from the dead rules, and it says "I don't know" when the documents don't cover a question.
 
 ## Demo
 
@@ -15,16 +15,20 @@ Its main feature: **it knows when guidance is no longer in effect.** In May 2025
 
 Measured on a **locked test set** of 24 questions that was never used for tuning (3 runs each):
 
-| | Fully correct | No-answer questions handled | False warnings |
-|---|---|---|---|
-| Dense-only baseline | 54.4% | 100% | 0% |
-| **Final system** | **71.9%** | 100% | 0% |
+| | Fully correct | Correct or partial | No-answer questions handled | False warnings |
+|---|---|---|---|---|
+| Dense-only baseline | 54.4% | 78.9% | 100% | 0 of 57 |
+| Final system, version 1 | 71.9% | 78.9% | 100% | 0 of 57 |
+| **Final system, version 2** | **64.9%** | 78.9% | 100% | 1 of 57 |
 
-- Every answer that cited a withdrawn, vacated, superseded or nullified source carried a warning: **42 of 42** across all final-system runs.
-- 75-question evaluation set with trap and no-answer questions, a locked dev/test split, and an LLM judge that was spot-checked by hand.
-- Known weaknesses: small test set (19 answerable questions), plain-language questions that miss the regulation's wording, and Regulation Z as the weakest area.
+**Version 2 fixes a safety bug at about the same accuracy.** The eCFR text still contains wording from two rules that never took effect (the vacated 2024 late fee rule and the nullified 2024 overdraft rule). Version 1 labeled it "current". Version 2 tracks status per passage, by comparing the regulation with its text from the day before each rule took effect. Given exactly those dead passages, the model warned **0 of 15 times with version 1 labels and 15 of 15 with version 2 labels**. The test score moved by one question per run, on questions the fix doesn't touch (see [details](docs/EVALUATION.md#answer-quality-3-runs-each-mean-and-range)).
 
-Full results, what didn't work, failure analysis and data sources: **[docs/EVALUATION.md](docs/EVALUATION.md)**
+- 18 new test questions in their own split: 63.9% fully correct, 88.9% correct or partial, traps warned 16 of 18, no false warnings.
+- Blind human review of 15 answers: the AI judge agreed with my grade 11 of 15 times (it was stricter in 3), 84 of 88 claims were supported by their citations, and all 50 citations supported a claim.
+- 2.9 s median and 4.7 s p95 per answer; about $0.0005 per answer.
+- Known weaknesses: retrieval is the bottleneck (the exact passage is in the top 10 for only 11 of 19 test questions), Regulation Z is the weakest area, and the test sets are small.
+
+Full results, what didn't work, failure analysis and data sources: **[docs/EVALUATION.md](docs/EVALUATION.md)**. How the corpus is kept up to date: [docs/UPDATING.md](docs/UPDATING.md).
 
 ## Architecture
 
@@ -37,6 +41,7 @@ flowchart TB
         D["Manifest<br/>source + status per document"] --> E["Chunker<br/>7,658 chunks, max 2,000 chars"]
         E --> F["corpus.jsonl<br/>text + citation + status"]
         F --> G["bge-base embeddings<br/>NumPy index, optional Chroma"]
+        S["eCFR history + rule text<br/>passage-level status"] --> F
         F --> H["BM25 keyword index"]
     end
 
@@ -52,7 +57,7 @@ flowchart TB
     end
 
     subgraph Eval["Evaluation"]
-        QS["75 questions<br/>dev 51, locked test 24"] --> RUN["Run each setup 3 times"]
+        QS["93 questions<br/>dev 51, locked test 24, new test 18"] --> RUN["Run each setup 3 times"]
         RUN --> J["Rule checks + Claude Sonnet 5.5 judge"]
         J --> SUM["Mean and range per setup"]
     end
