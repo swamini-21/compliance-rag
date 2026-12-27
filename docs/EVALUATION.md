@@ -36,19 +36,19 @@ With version 1 labels, the model stated the dead rules as fact. Example: "A very
 
 | Set | Version | Fully correct | Correct or partial | Traps warned | No-answer handled | False warnings |
 |---|---|---|---|---|---|---|
-| Locked test (24) | v1 | 71.9% (68–74) | 78.9% | 80% | 100% | 0 of 57 |
-| Locked test (24) | **v2** | **64.9% (63–68)** | 78.9% | 80% | 100% | 1 of 57 |
-| Dev (51) | v1 | 75.0% (72–78) | 91.7% | 100% | 100% | 0 of 123 |
-| Dev (51) | v2 | 73.3% (70–78) | 95.0% | 100% | 97% | 0 of 123 |
-| New test (18) | v2 | 63.9% (58–75) | 88.9% | 16 of 18 | 100% | 0 of 36 |
+| Locked test (24) | v1 | 71.9% (68–74) | 78.9% | 12 of 15 | 15 of 15 | 0 of 57 |
+| Locked test (24) | **v2** | **64.9% (63–68)** | 78.9% | 12 of 15 | 15 of 15 | 1 of 57 |
+| Dev (51) | v1 | 75.0% (72–78) | 91.7% | 30 of 30 | 33 of 33 | 0 of 123 |
+| Dev (51) | v2 | 73.3% (70–78) | 95.0% | 30 of 30 | 32 of 33 | 0 of 123 |
+| New test (18) | v2 | 63.9% (58–75) | 88.9% | 16 of 18 | 18 of 18 | 0 of 36 |
 
-"False warnings" counts warnings on lookup and no-answer questions, over all 3 runs.
+Percentages are the mean over 3 runs (range in brackets). Counts are answers across all 3 runs: for example, the locked test has 5 trap questions, so 15 trap answers. A false warning is a "WARNING" on a lookup or no-answer question, where none was expected.
 
-**The locked test score dropped by one question per run (13–14 to 12–13 of 19).** Search returned the same passages in both versions, and none of the questions that changed touch a passage the status fix marked:
+**Fully correct answers on the locked test fell from 41 to 37 of 57** (runs: 14, 14, 13 in version 1 and 12, 12, 13 in version 2). Correct-or-partial stayed at 15 of 19 in every run. Search returned the same passages in both versions, and none of the questions that changed touch a passage the status fix marked:
 - Q004 and Q016 went from correct to partial. The answers were worded more loosely or left out one detail.
 - In one run, Q005 mentioned the nullified overdraft rule (with a warning) instead of saying "I don't know". It was wrong in both versions.
 
-This fits the run-to-run variance seen before. I can't rule out an effect from the longer prompt, and with 19 questions, one question is 5 points.
+This fits the run-to-run variance seen before, but it is a drop, and I can't rule out an effect from the longer prompt. With 19 questions, one question is 5 points.
 
 On dev, Q026 went from incorrect in all 3 runs to correct in all 3 after the label fix.
 
@@ -60,7 +60,7 @@ On dev, Q026 went from incorrect in all 3 runs to correct in all 3 after the lab
 | Dev (40) | 20 | 25 | 35 | 0.368 |
 | New test (12) | 6 | 7 | 8 | 0.336 |
 
-By category on dev, exact passage in the top 5: Reg E 8 of 13, Reg Z 4 of 12, guidance 3 of 5, traps 5 of 10 (all 10 traps find the right document). Reg Z is the weakest (recall@10 0.46). Exact-passage scores undercount, because other passages often state the same rule. Full tables: `python scripts/eval_retrieval.py v2 <split>`.
+By category on dev, exact passage in the top 5: Reg E 8 of 13, Reg Z 4 of 12, guidance 3 of 5, traps 5 of 10 (all 10 traps find the right document). Reg Z is the weakest area for search (recall@10 0.46). Exact-passage scores undercount, because other passages often state the same rule. Full tables: `python scripts/eval_retrieval.py v2 <split>`.
 
 ### Warnings by status type (version 2)
 
@@ -72,6 +72,37 @@ By category on dev, exact passage in the top 5: Reg E 8 of 13, Reg Z 4 of 12, gu
 | Partly dead regulation passage | – | – | 1–2 of 2 (Q112: search missed the passage, so the answer was "I don't know") |
 
 The miss on the locked test is Q040: the withdrawn document was never retrieved. Every version 2 answer that cited a non-current source carried a warning (59 of 59). With the guardrail that is now guaranteed by code, so it is no longer a measure of the model.
+
+### Search misses vs answer misses (version 2)
+
+Every question version 2 got wrong or only partly right in at least 2 of its 3 runs. "Search miss": no expected passage was retrieved (for traps, any chunk of the expected document counts). "Answer miss": the right source was retrieved, but the answer fell short.
+
+| Set | Question | Category | Verdicts (3 runs) | Type |
+|---|---|---|---|---|
+| dev | Q002 EFT error investigation days | Reg E | 3 partial | answer miss |
+| dev | Q003 Extending an EFT investigation | Reg E | 3 partial | answer miss |
+| dev | Q017 Unsolicited credit cards | Reg Z | 2 partial, 1 correct | search miss |
+| dev | Q024 Rescinding a home equity loan | Reg Z | 3 partial | search miss |
+| dev | Q027 Payroll cards and compulsory use | guidance | 2 partial, 1 correct | search miss |
+| dev | Q031 Overdraft opt-in proof | trap | 2 partial, 1 correct | answer miss |
+| dev | Q067 ATM receipts | Reg E | 2 partial, 1 correct | search miss |
+| dev | Q069 Offsetting card debt from deposits | Reg Z | 3 incorrect | search miss |
+| dev | Q070 Ability to pay before a limit increase | Reg Z | 3 partial | search miss |
+| dev | Q071 Crediting mortgage payments | Reg Z | 3 incorrect | search miss |
+| test | Q004 Longer investigation limits | Reg E | 2 partial, 1 correct | answer miss |
+| test | Q005 Unsolicited debit card | Reg E | 3 incorrect | search miss |
+| test | Q016 Remittance errors and cancellation | Reg E | 3 partial | answer miss |
+| test | Q035 Earned wage access | trap | 3 partial | answer miss |
+| test | Q040 Remittance COVID statement | trap | 3 incorrect | search miss |
+| test | Q052 Allocating payments above the minimum | Reg Z | 3 incorrect | search miss |
+| test | Q066 Recurring payments authorized by phone | Reg E | 3 incorrect | search miss |
+| new test | Q102 ATM fee notice | Reg E | 2 partial, 1 correct | search miss |
+| new test | Q104 HELOC disclosure timing | Reg Z | 2 partial, 1 incorrect | search miss |
+| new test | Q111 Overdraft compulsory-use exception | trap | 2 partial, 1 correct | answer miss |
+| new test | Q112 Overdraft credit vs overdraft service | trap | 3 incorrect | search miss |
+| new test | Q114 Negative option circular | trap | 2 partial, 1 correct | answer miss |
+
+**Summary: 22 persistent failures, 14 search misses and 8 answer misses.** This confirms the version 1 finding: search is the main bottleneck, and all 7 Reg Z failures are search misses. The answer misses are almost all "partial" answers that left out one condition. By area, Reg Z is weakest for search; on the locked test, Reg Z answers were strong (5 of 6 every run) and Reg E answers were the weakest (2 to 3 of 6).
 
 ### Abstention and citations (version 2)
 
@@ -91,7 +122,7 @@ I graded 15 answers myself (sampled from run 1 of dev and test, spread over cate
 - **Supported claims: 84 of 88** factual claims were backed by the cited passages.
 - **Citation precision: 50 of 50** citations supported at least one claim.
 
-So the judge leans strict, and the "fully correct" numbers are more likely to understate quality than to overstate it. 15 answers is a small sample.
+The judge disagreed with my rating on four items. The sample is too small to establish whether it systematically over- or under-scores.
 
 ### Latency and cost (version 2, laptop with RTX 4060)
 
@@ -181,7 +212,7 @@ It changes nothing in the published Claude results, because every answer that ci
 
 - **Plain-language questions miss the regulation's wording.** "A debit card they did not ask for" vs. "unsolicited issuance"; "a phone conversation" vs. "authorized only by a writing". Retrieval misses the chunk and the system says "I don't know". Next step: query rewriting before search.
 - **One trap missed on test (Q040):** the withdrawn 2020 remittance COVID statement was never retrieved, so the answer described the current remittance rules instead of mentioning the withdrawn relief. Not a harmful answer, but it missed the point.
-- **Regulation Z is the weakest area** (about 8 of 12 correct on dev). Reg Z is 35% of the corpus and its official commentary often outranks the rule text.
+- **Regulation Z is the weakest area for search**, and on dev for answers too (about 8 of 12 correct in version 1). Reg Z is 35% of the corpus and its official commentary often outranks the rule text. On the locked test, though, Reg Z answers were strong (5 of 6 in every version 2 run) and Reg E answers were the weakest (2 to 3 of 6).
 - **Strict chunk-level retrieval metrics undercount.** Search often finds the right section through its commentary or a CFPB guide that restates the rule, and the answer is still correct.
 
 

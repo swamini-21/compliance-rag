@@ -17,16 +17,19 @@ Measured on a **locked test set** of 24 questions that was never used for tuning
 
 | | Fully correct | Correct or partial | No-answer questions handled | False warnings |
 |---|---|---|---|---|
-| Dense-only baseline | 54.4% | 78.9% | 100% | 0 of 57 |
-| Final system, version 1 | 71.9% | 78.9% | 100% | 0 of 57 |
-| **Final system, version 2** | **64.9%** | 78.9% | 100% | 1 of 57 |
+| Dense-only baseline | 54.4% | 78.9% | 15 of 15 | 0 of 57 |
+| Final system, version 1 | 71.9% | 78.9% | 15 of 15 | 0 of 57 |
+| **Final system, version 2** | **64.9%** | 78.9% | 15 of 15 | 1 of 57 |
 
-**Version 2 fixes a safety bug at about the same accuracy.** The eCFR text still contains wording from two rules that never took effect (the vacated 2024 late fee rule and the nullified 2024 overdraft rule). Version 1 labeled it "current". Version 2 tracks status per passage, by comparing the regulation with its text from the day before each rule took effect. Given exactly those dead passages, the model warned **0 of 15 times with version 1 labels and 15 of 15 with version 2 labels**. The test score moved by one question per run, on questions the fix doesn't touch (see [details](docs/EVALUATION.md#answer-quality-3-runs-each-mean-and-range)).
+Counts are answers across the 3 runs: 5 no-answer questions × 3 = 15, and 19 lookup and no-answer questions × 3 = 57. A false warning is a "WARNING" on a lookup or no-answer question, where none was expected.
 
-- 18 new test questions in their own split: 63.9% fully correct, 88.9% correct or partial, traps warned 16 of 18, no false warnings.
-- Blind human review of 15 answers: the AI judge agreed with my grade 11 of 15 times (it was stricter in 3), 84 of 88 claims were supported by their citations, and all 50 citations supported a claim.
+**Version 2 fixes a safety bug. Fully correct answers on the locked test fell from 71.9% to 64.9%, while correct-or-partial stayed at 78.9%.** The eCFR text still contains wording from two rules that never took effect (the vacated 2024 late fee rule and the nullified 2024 overdraft rule). Version 1 labeled it "current". Version 2 tracks status per passage, by comparing the regulation with its text from the day before each rule took effect. Given exactly those dead passages, the model warned **0 of 15 times with version 1 labels and 15 of 15 with version 2 labels**. Fully correct answers went from 41 to 37 of 57 (two fewer in each of the first two runs, the same in the third), on questions whose passages the fix doesn't touch (see [details](docs/EVALUATION.md#answer-quality-3-runs-each-mean-and-range)).
+
+- 18 new test questions in their own split: 63.9% fully correct, 88.9% correct or partial, no false warnings. The 6 new trap questions ran 3 times each, and 16 of those 18 answers warned.
+- Blind human review of 15 answers: the AI judge agreed with my grade on 11 and disagreed on 4, which is too few to tell whether it over- or under-scores. 84 of 88 claims were supported by their citations, and all 50 citations supported a claim.
 - 2.9 s median and 4.7 s p95 per answer; about $0.0005 per answer.
-- Known weaknesses: retrieval is the bottleneck (the exact passage is in the top 10 for only 11 of 19 test questions), Regulation Z is the weakest area, and the test sets are small.
+- **Search is the main bottleneck, not the model.** Of the 22 questions version 2 got wrong or only partly right in at least 2 of 3 runs, 14 were search misses (the right passage was never retrieved) and 8 were answer misses. The exact passage is in the top 10 for only 11 of 19 locked-test questions.
+- Regulation Z is the weakest area for search. Answer accuracy by area varies between sets: on the locked test, Reg Z answers were strong (5 of 6 every run) and Reg E answers were the weakest (2 to 3 of 6). The test sets are small.
 
 Full results, what didn't work, failure analysis and data sources: **[docs/EVALUATION.md](docs/EVALUATION.md)**. How the corpus is kept up to date: [docs/UPDATING.md](docs/UPDATING.md).
 
