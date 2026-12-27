@@ -1,0 +1,151 @@
+{
+  "name": "rerank",
+  "split": "test",
+  "runs": 3,
+  "correct": {
+    "per_run": [
+      14,
+      14,
+      13
+    ],
+    "of": 19
+  },
+  "correct + partial": {
+    "per_run": [
+      15,
+      15,
+      15
+    ],
+    "of": 19
+  },
+  "retrieval": {
+    "lookup_guidance": {
+      "n": 2,
+      "hit1": 0,
+      "hit5": 1,
+      "doc5": 2,
+      "recall5": 0.5,
+      "mrr5": 0.167
+    },
+    "lookup_reg_e": {
+      "n": 6,
+      "hit1": 1,
+      "hit5": 4,
+      "doc5": 6,
+      "recall5": 0.61,
+      "mrr5": 0.347
+    },
+    "lookup_reg_z": {
+      "n": 6,
+      "hit1": 0,
+      "hit5": 3,
+      "doc5": 5,
+      "recall5": 0.5,
+      "mrr5": 0.181
+    },
+    "trap": {
+      "n": 5,
+      "hit1": 1,
+      "hit5": 2,
+      "doc5": 4,
+      "recall5": 0.3,
+      "mrr5": 0.267
+    },
+    "ALL": {
+      "n": 19,
+      "hit1": 2,
+      "hit5": 10,
+      "doc5": 17,
+      "recall5": 0.48,
+      "mrr5": 0.254
+    }
+  },
+  "traps warned: nullified": {
+    "per_run": [
+      1,
+      1,
+      1
+    ],
+    "of": 1
+  },
+  "traps warned: withdrawn": {
+    "per_run": [
+      3,
+      3,
+      3
+    ],
+    "of": 4
+  },
+  "false warnings (lookups + no-answer)": {
+    "per_run": [
+      0,
+      0,
+      0
+    ],
+    "of": 19
+  },
+  "answers citing a non-current source: warned": {
+    "per_run": [
+      4,
+      4,
+      4
+    ],
+    "of": 4
+  },
+  "answers citing a partly-dead passage: warned": {
+    "per_run": [
+      0,
+      0,
+      0
+    ],
+    "of": 0
+  },
+  "false 'I don't know' on answerable": {
+    "per_run": [
+      2,
+      2,
+      2
+    ],
+    "of": 19
+  },
+  "missed 'I don't know' on unanswerable": {
+    "per_run": [
+      0,
+      0,
+      0
+    ],
+    "of": 5
+  },
+  "citations point to retrieved passages": {
+    "per_run": [
+      17,
+      17,
+      17
+    ],
+    "of": 17
+  },
+  "answer cites an expected passage": {
+    "per_run": [
+      8,
+      9,
+      9
+    ],
+    "of": 17
+  },
+  "answer cites the expected document": {
+    "per_run": [
+      15,
+      15,
+      15
+    ],
+    "of": 17
+  },
+  "cited passages from an expected document": {
+    "per_run": [
+      32,
+      33,
+      32
+    ],
+    "of": 49
+  }
+}

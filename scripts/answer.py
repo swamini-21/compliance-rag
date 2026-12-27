@@ -16,7 +16,12 @@ Rules:
 3. Each source shows its status. If you rely on a source whose status is not "current",
    start your answer with "WARNING:" and state that it is withdrawn, superseded, vacated
    or nullified, with the date and reason shown.
-4. Keep answers under 150 words."""
+4. Some current sources contain passages marked <<NOT IN EFFECT ...: text>>. That text was added
+   by a rule that never took legal effect. Never present it as current law. When the marker is
+   followed by [WORDING BEFORE THAT RULE: ...], answer from that wording instead and cite the source
+   normally; no warning is needed for it. If your answer mentions or relies on the NOT IN EFFECT
+   text itself, start with "WARNING:" and say it is not in effect and why.
+5. Keep answers under 150 words."""
 
 CHUNKS = {}
 def load_chunks():
@@ -26,13 +31,25 @@ def load_chunks():
             CHUNKS[c["chunk_id"]] = c
     return CHUNKS
 
+def mark_not_in_effect(c):
+    """Wrap sentences added by a vacated or nullified rule so the model sees exactly what is dead."""
+    text = c["text"]
+    for n in c.get("not_in_effect", []):
+        label = f"<<NOT IN EFFECT ({n['status']} on {n['status_date']}, added by the {n['title']}): "
+        for s, before in zip(n["sentences"], n.get("replaces") or [None] * len(n["sentences"])):
+            old = f" [WORDING BEFORE THAT RULE: {before}]" if before else ""
+            text = text.replace(s, label + s + ">>" + old, 1)
+    return text
+
 def format_source(c):
     status = c["status"]
     if status != "current":
         status += f" on {c.get('status_date', '')} ({c.get('status_source', '')})"
         if c.get("superseded_by"):
             status += f"; superseded by {c['superseded_by']}"
-    return f"[{c['chunk_id']}] {c['doc_title']} | {c['citation']} | status: {status}\n{c['text']}"
+    elif c.get("not_in_effect"):
+        status += ", except passages marked NOT IN EFFECT"
+    return f"[{c['chunk_id']}] {c['doc_title']} | {c['citation']} | status: {status}\n{mark_not_in_effect(c)}"
 
 ID_RE = re.compile(r"\b[A-Z]{2,3}-\d{2,4}-\d{4}\b")
 

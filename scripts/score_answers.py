@@ -56,7 +56,7 @@ for a in answers:
 def show(label, items, ok):
     print(f"{label}: {sum(1 for s in items if ok(s))}/{len(items)}")
 
-print("\n=== Summary (dev) ===")
+print(f"\n=== Summary ({tag}) ===")
 answerable = [s for s in scores if s["category"] != "no_answer"]
 print("verdicts (answerable):", dict(Counter(s["verdict"] for s in answerable)))
 for cat in sorted({s["category"] for s in scores}):

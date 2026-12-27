@@ -45,8 +45,13 @@ if question:
     chunks = load_chunks()
     for cid, score in hits:
         c = chunks[cid]
-        with st.expander(f"{cid} · {c['citation']} · {c['status'].upper()}"):
-            st.caption(c["doc_title"])
+        label = c["status"].upper() + (" (PARTLY NOT IN EFFECT)" if c.get("not_in_effect") else "")
+        with st.expander(f"{cid} · {c['citation']} · {label}"):
+            st.caption(f"{c['doc_title']} · source last checked {c.get('last_checked') or 'unknown'}")
             if c["status"] != "current":
                 st.error(f"Status: {c['status']} on {c.get('status_date', '')} ({c.get('status_source', '')})")
+            for n in c.get("not_in_effect", []):
+                st.error(f"Not in effect ({n['status']} on {n['status_date']}, added by the {n['title']}):")
+                for dead, before in zip(n["sentences"], n.get("replaces") or [None] * len(n["sentences"])):
+                    st.markdown(f"- ~~{safe(dead)}~~" + (f"  \n  In effect before that rule: {safe(before)}" if before else ""))
             st.write(safe(c["text"]))
